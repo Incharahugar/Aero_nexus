@@ -38,4 +38,4 @@ pytest>=8.0.0,<9.0.0
 # Windows (pure-Python WSGI server):
 #   waitress>=3.0.0,<4.0.0
 # Linux / container deployments:
-#   gunicorn>=22.0.0,<24.0.0
+gunicorn>=22.0.0,<24.0.0
