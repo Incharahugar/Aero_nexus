@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "runId": "WF-B8056C1A",
+  "agentId": "passenger_agent",
+  "executionStatus": {
+    "status": "COMPLETED",
+    "startedAt": "2026-12-23T16:45:27.495Z",
+    "completedAt": "2026-12-23T16:45:27.495Z",
+    "durationMs": 0
+  },
+  "output": {
+    "agentId": "passenger_agent",
+    "agentName": "Passenger Agent",
+    "impactedBookingsCount": 3,
+    "highOrCriticalCount": 1,
+    "impactedPassengers": [
+      {
+        "bookingId": "BKG-3001",
+        "bookingReference": "ANX7K2",
+        "passengerId": "PAX-2001",
+        "passengerName": "Maya Lindholm",
+        "flightId": "FLT-1001",
+        "flightNumber": "AN101",
+        "seatNumber": "12A",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "BOARDED",
+        "impactLevel": "MEDIUM"
+      },
+      {
+        "bookingId": "BKG-3002",
+        "bookingReference": "ANX4M9",
+        "passengerId": "PAX-2002",
+        "passengerName": "Daniel Okafor",
+        "flightId": "FLT-1001",
+        "flightNumber": "AN101",
+        "seatNumber": "14C",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "BOARDED",
+        "impactLevel": "MEDIUM"
+      },
+      {
+        "bookingId": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "passengerId": "PAX-2004",
+        "passengerName": "Rohan Kulkarni",
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "seatNumber": "18F",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "CHECKED_IN",
+        "impactLevel": "HIGH"
+      }
+    ],
+    "recommendations": [
+      "Send SMS/email gate and revised departure updates immediately to checked-in and boarded passengers.",
+      "Prioritize connection protection across 3 active booking(s) affected by disrupted flights."
+    ],
+    "summary": "Identified 3 impacted active booking(s) (1 HIGH/CRITICAL impact) across 4 disrupted flight(s)."
+  }
+}

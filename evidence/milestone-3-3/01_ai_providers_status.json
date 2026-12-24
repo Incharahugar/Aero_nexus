@@ -1,0 +1,30 @@
+{
+  "status": 200,
+  "data": {
+    "ok": true,
+    "backend": "express",
+    "fallbackOrder": [
+      "gemini",
+      "groq"
+    ],
+    "primary": {
+      "id": "gemini",
+      "label": "Google Gemini (Primary)",
+      "model": "gemini-helium",
+      "configured": true,
+      "timeoutMs": 25000
+    },
+    "fallback": {
+      "id": "groq",
+      "label": "Groq Cloud (Fallback)",
+      "model": "llama-3.3-70b-versatile",
+      "configured": false,
+      "timeoutMs": 20000,
+      "missingEnvVars": [
+        "GROQ_API_KEY"
+      ]
+    },
+    "simulatedTestModeAvailable": true,
+    "lastExecution": null
+  }
+}

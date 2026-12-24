@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "runId": "WF-B8056C1A",
+  "agentId": "gate_agent",
+  "executionStatus": {
+    "status": "COMPLETED",
+    "startedAt": "2026-12-23T16:45:27.498Z",
+    "completedAt": "2026-12-23T16:45:27.498Z",
+    "durationMs": 0
+  },
+  "output": {
+    "agentId": "gate_agent",
+    "agentName": "Gate Agent",
+    "totalGates": 6,
+    "availableGatesCount": 2,
+    "unavailableGatesCount": 1,
+    "affectedGatesCount": 3,
+    "affectedGates": [
+      {
+        "gateId": "GTE-JFK-B12",
+        "airportId": "APT-JFK-001",
+        "terminal": "Terminal 4",
+        "gateCode": "B12",
+        "status": "OCCUPIED",
+        "assignedFlightId": "FLT-1001",
+        "assignedFlightNumber": "AN101",
+        "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT",
+        "alternativeGates": []
+      },
+      {
+        "gateId": "GTE-FRA-Z18",
+        "airportId": "APT-FRA-003",
+        "terminal": "Terminal 1",
+        "gateCode": "Z18",
+        "status": "OCCUPIED",
+        "assignedFlightId": "FLT-1003",
+        "assignedFlightNumber": "AN312",
+        "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT",
+        "alternativeGates": []
+      },
+      {
+        "gateId": "GTE-HND-112",
+        "airportId": "APT-HND-006",
+        "terminal": "Terminal 3",
+        "gateCode": "112",
+        "status": "MAINTENANCE",
+        "assignedFlightId": null,
+        "assignedFlightNumber": null,
+        "issue": "MAINTENANCE_OR_CLOSED",
+        "alternativeGates": []
+      }
+    ],
+    "recommendations": [
+      "Retain Gate B12 for AN101 (no spare AVAILABLE gates recorded at APT-JFK-001).",
+      "Retain Gate Z18 for AN312 (no spare AVAILABLE gates recorded at APT-FRA-003)."
+    ],
+    "summary": "Evaluated 6 gate(s): 2 available, 1 maintenance/closed, 3 requiring attention."
+  }
+}

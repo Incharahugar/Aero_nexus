@@ -1,0 +1,84 @@
+{
+  "Invalid simulation scenario": {
+    "method": "POST",
+    "path": "/api/simulations/trigger",
+    "request": {
+      "scenario": "BAD_SCENARIO",
+      "flightId": "FLT-1001"
+    },
+    "httpStatus": 400,
+    "response": {
+      "ok": false,
+      "code": "VALIDATION_ERROR",
+      "error": "scenario must be one of: DELAY_SPIKE, WEATHER_HOLD, GATE_OUTAGE, CANCEL_FLIGHT, DIVERT_FLIGHT, CUSTOM."
+    }
+  },
+  "Missing flightId in simulation": {
+    "method": "POST",
+    "path": "/api/simulations/trigger",
+    "request": {
+      "scenario": "DELAY_SPIKE",
+      "flightId": "FLT-NOPE"
+    },
+    "httpStatus": 404,
+    "response": {
+      "ok": false,
+      "code": "NOT_FOUND",
+      "error": "Flight 'FLT-NOPE' not found."
+    }
+  },
+  "Unknown agentId": {
+    "method": "POST",
+    "path": "/api/agents/execute",
+    "request": {
+      "agentId": "does-not-exist",
+      "parameters": {}
+    },
+    "httpStatus": 400,
+    "response": {
+      "ok": false,
+      "code": "VALIDATION_ERROR",
+      "error": "agentId must be one of: disruption-detection-agent, gemini-recovery-advisor, notification-dispatch-agent."
+    }
+  },
+  "Invalid notification status": {
+    "method": "PATCH",
+    "path": "/api/notifications/NTF-9001",
+    "request": {
+      "status": "BROKEN"
+    },
+    "httpStatus": 400,
+    "response": {
+      "ok": false,
+      "code": "VALIDATION_ERROR",
+      "error": "status must be one of: UNREAD, READ, ACKNOWLEDGED."
+    }
+  },
+  "Non-existent notification ID": {
+    "method": "PATCH",
+    "path": "/api/notifications/NTF-MISSING",
+    "request": {
+      "status": "READ"
+    },
+    "httpStatus": 404,
+    "response": {
+      "ok": false,
+      "code": "NOT_FOUND",
+      "error": "Notification not found."
+    }
+  },
+  "Empty notification body": {
+    "method": "POST",
+    "path": "/api/notifications",
+    "request": {
+      "title": "a",
+      "message": "b"
+    },
+    "httpStatus": 400,
+    "response": {
+      "ok": false,
+      "code": "VALIDATION_ERROR",
+      "error": "title must be between 3 and 160 characters."
+    }
+  }
+}

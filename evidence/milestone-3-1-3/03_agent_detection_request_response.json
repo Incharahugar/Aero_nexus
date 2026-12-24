@@ -1,0 +1,68 @@
+{
+  "catalog": {
+    "ok": true,
+    "backend": "express",
+    "agents": [
+      {
+        "id": "disruption-detection-agent",
+        "name": "Disruption Detection Agent",
+        "description": "Evaluates flights against active delay/cancellation/diversion thresholds, syncs disruptions, and logs detection history.",
+        "configured": true,
+        "requiresParameters": false,
+        "sampleParameters": {}
+      },
+      {
+        "id": "gemini-recovery-advisor",
+        "name": "Gemini Recovery Advisor Agent",
+        "description": "Uses Gemini (gemini-helium) to analyze a flight disruption and return structured recovery actions.",
+        "configured": true,
+        "requiresParameters": true,
+        "sampleParameters": {
+          "disruptionId": "DIS-6001"
+        }
+      },
+      {
+        "id": "notification-dispatch-agent",
+        "name": "Notification Dispatch Agent",
+        "description": "Scans active CRITICAL and HIGH disruptions and dispatches unread operational notifications for any unalerted events.",
+        "configured": true,
+        "requiresParameters": false,
+        "sampleParameters": {}
+      }
+    ]
+  },
+  "request": {
+    "agentId": "disruption-detection-agent",
+    "parameters": {}
+  },
+  "httpStatus": 200,
+  "response": {
+    "ok": true,
+    "backend": "express",
+    "executionId": "AGT-7864E4F7",
+    "agentId": "disruption-detection-agent",
+    "status": "COMPLETED",
+    "result": {
+      "summary": {
+        "flightsScanned": 9,
+        "created": 4,
+        "updated": 0,
+        "resolved": 0,
+        "timestamp": "2026-12-23T15:59:41.109Z"
+      },
+      "notification": {
+        "id": "NTF-7077E642",
+        "title": "Detection agent flagged 4 new disruption(s)",
+        "message": "Scanned 9 flights: 4 created, 0 updated, 0 resolved.",
+        "severity": "HIGH",
+        "category": "AGENT",
+        "status": "UNREAD",
+        "relatedEntityType": "agent",
+        "relatedEntityId": "AGT-7864E4F7",
+        "createdAt": "2026-12-23T15:59:41.108Z",
+        "readAt": null
+      }
+    },
+    "executedAt": "2026-12-23T15:59:41.108Z"
+  }
+}

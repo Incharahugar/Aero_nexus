@@ -1,0 +1,151 @@
+{
+  "generate": {
+    "status": 201,
+    "data": {
+      "ok": true,
+      "jti": "QR-30D15353",
+      "token": "eyJqdGkiOiJRUi0zMEQxNTM1MyIsInB1cnBvc2UiOiJDSEVDS19JTiIsImJvb2tpbmdJZCI6IkJLRy0zMDA3IiwicGFzc2VuZ2VySWQiOiJQQVgtMjAwMSIsImZsaWdodElkIjoiRkxULTEwMDciLCJib29raW5nUmVmZXJlbmNlIjoiQU5YNlc4IiwiaWF0IjoxNzk4MDQ3NTg3LCJleHAiOjE3OTgyMjAzODd9.PaKC9qhHKjjGV-ECJQA7mcPdt4hLNHpCJdHPck4GB2s",
+      "checkInUrl": "https://ais-dev-w25miajiqj5zgjarsghkgg-471511808050.asia-northeast1.run.app/#/checkin?token=eyJqdGkiOiJRUi0zMEQxNTM1MyIsInB1cnBvc2UiOiJDSEVDS19JTiIsImJvb2tpbmdJZCI6IkJLRy0zMDA3IiwicGFzc2VuZ2VySWQiOiJQQVgtMjAwMSIsImZsaWdodElkIjoiRkxULTEwMDciLCJib29raW5nUmVmZXJlbmNlIjoiQU5YNlc4IiwiaWF0IjoxNzk4MDQ3NTg3LCJleHAiOjE3OTgyMjAzODd9.PaKC9qhHKjjGV-ECJQA7mcPdt4hLNHpCJdHPck4GB2s",
+      "qrCodeDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCE...[truncated 11510 chars]",
+      "expiresAt": "2026-12-25T17:39:47.000Z",
+      "booking": {
+        "id": "BKG-3007",
+        "bookingReference": "ANX6W8",
+        "seatNumber": "9K",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "UPCOMING"
+      },
+      "passenger": {
+        "id": "PAX-2001",
+        "fullName": "Maya Lindholm",
+        "email": "maya.lindholm@example.com"
+      },
+      "flight": {
+        "id": "FLT-1007",
+        "flightNumber": "AN730",
+        "route": "LHR → JFK",
+        "status": "SCHEDULED"
+      }
+    }
+  },
+  "tampered": {
+    "status": 401,
+    "data": {
+      "ok": false,
+      "code": "INVALID_SIGNATURE",
+      "error": "QR/rebooking token signature is invalid or tampered."
+    }
+  },
+  "wrongPurpose": {
+    "status": 403,
+    "data": {
+      "ok": false,
+      "code": "WRONG_TOKEN_PURPOSE",
+      "error": "This token is valid for CHECK_IN, not REBOOK."
+    }
+  },
+  "inspect": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "valid": true,
+      "alreadyCheckedIn": false,
+      "canCheckIn": true,
+      "expiresAt": "2026-12-25T17:39:47.000Z",
+      "booking": {
+        "id": "BKG-3007",
+        "bookingReference": "ANX6W8",
+        "passengerId": "PAX-2001",
+        "flightId": "FLT-1007",
+        "bookingDate": "2026-12-18T14:25:00.000Z",
+        "seatNumber": "9K",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "UPCOMING",
+        "createdAt": "2026-12-18T14:25:00.000Z",
+        "updatedAt": "2026-12-18T14:25:00.000Z"
+      },
+      "passenger": {
+        "id": "PAX-2001",
+        "fullName": "Maya Lindholm",
+        "email": "maya.lindholm@example.com"
+      },
+      "flight": {
+        "id": "FLT-1007",
+        "flightNumber": "AN730",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-JFK-001",
+        "scheduledDepartureTime": "2026-12-22T09:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-22T09:00:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T17:15:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T17:15:00.000Z",
+        "status": "SCHEDULED",
+        "route": "LHR → JFK"
+      }
+    }
+  },
+  "validate": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "status": "CHECKED_IN",
+      "message": "Check-in confirmed for Maya Lindholm on AN730.",
+      "checkedInAt": "2026-12-23T17:39:47.278Z",
+      "booking": {
+        "id": "BKG-3007",
+        "bookingReference": "ANX6W8",
+        "passengerId": "PAX-2001",
+        "flightId": "FLT-1007",
+        "bookingDate": "2026-12-18T14:25:00.000Z",
+        "seatNumber": "9K",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "CHECKED_IN",
+        "createdAt": "2026-12-18T14:25:00.000Z",
+        "updatedAt": "2026-12-23T17:39:47.278Z"
+      },
+      "passenger": {
+        "id": "PAX-2001",
+        "fullName": "Maya Lindholm",
+        "email": "maya.lindholm@example.com"
+      },
+      "flight": {
+        "id": "FLT-1007",
+        "flightNumber": "AN730",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-JFK-001",
+        "scheduledDepartureTime": "2026-12-22T09:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-22T09:00:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T17:15:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T17:15:00.000Z",
+        "status": "SCHEDULED"
+      }
+    }
+  },
+  "duplicate": {
+    "status": 409,
+    "data": {
+      "ok": false,
+      "code": "ALREADY_CHECKED_IN",
+      "error": "Duplicate check-in prevented: Booking ANX6W8 is already CHECKED_IN.",
+      "booking": {
+        "id": "BKG-3007",
+        "bookingReference": "ANX6W8",
+        "passengerId": "PAX-2001",
+        "flightId": "FLT-1007",
+        "bookingDate": "2026-12-18T14:25:00.000Z",
+        "seatNumber": "9K",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "CHECKED_IN",
+        "createdAt": "2026-12-18T14:25:00.000Z",
+        "updatedAt": "2026-12-23T17:39:47.278Z"
+      }
+    }
+  },
+  "cancelledBookingValidate": {
+    "status": 409,
+    "data": {
+      "ok": false,
+      "code": "BOOKING_CANCELLED",
+      "error": "Cancelled bookings cannot be checked in."
+    }
+  }
+}

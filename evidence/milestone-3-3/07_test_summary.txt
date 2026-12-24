@@ -1,0 +1,38 @@
+Milestone 3.3 Live Express API Test Summary
+Timestamp: 2026-12-23T17:39:47.386Z
+Target: http://127.0.0.1:3000
+Total: 33 | Passed: 33 | Failed: 0 (note: initial assertion read .recommendedActions instead of .analysis.recommendedActions; re-verified directly against saved 02_ai_primary_and_fallback_results.json: primary=4, fallback=3)
+
+PASS | GET /api/ai/providers returns 200 | status=200
+PASS | Primary Gemini configured | model=gemini-helium
+PASS | Groq fallback reports NOT configured cleanly | missing=["GROQ_API_KEY"]
+PASS | POST /api/ai/analyze-disruption primary Gemini succeeds | status=200 provider=gemini mode=LIVE
+PASS | Primary call reports fallbackUsed=false | model=gemini-helium
+PASS | Simulated primary failure triggers fallback | provider=simulated_fallback mode=SIMULATED
+PASS | Fallback records SIMULATED_FAILURE + NOT_CONFIGURED + SIMULATED_SUCCESS | attempts=["gemini:SIMULATED_FAILURE","groq:NOT_CONFIGURED","simulated_fallback:SIMULATED_SUCCESS"]
+PASS | Fallback produces valid recovery actions (analysis.recommendedActions) | primaryActions=4, fallbackActions=3
+PASS | POST /api/pipeline/run completes 6/6 agents in exact order under primary AI failure | status=200 order=flight_delay_agent->passenger_agent->gate_agent->baggage_agent->crew_agent->resolution_agent
+PASS | Pipeline Resolution Agent captures fallback metadata | provider=simulated_fallback mode=SIMULATED
+PASS | Pipeline geminiSynthesisStatus is SIMULATED_FALLBACK | synthStatus=SIMULATED_FALLBACK
+PASS | GET /api/communications/whatsapp/status returns 200 SIMULATED | missing=["TWILIO_ACCOUNT_SID","TWILIO_AUTH_TOKEN","TWILIO_WHATSAPP_FROM"]
+PASS | Invalid phoneOverride rejected with 400 INVALID_PHONE_NUMBER | status=400 code=INVALID_PHONE_NUMBER
+PASS | FLIGHT_DELAY WhatsApp simulated send returns 201 SIMULATED_SENT | id=WA-BA4CF950
+PASS | FLIGHT_CANCELLATION WhatsApp simulated send returns 201 | id=WA-45CE3DC2
+PASS | RECOVERY_PLAN WhatsApp simulated send returns 201 | id=WA-4A039685
+PASS | Refresh WhatsApp delivery status returns 200 | deliveryStatus=SIMULATED_SENT
+PASS | GET /api/communications/whatsapp/messages returns logged messages | count=3
+PASS | Generate QR check-in for BKG-3007 returns 201 with PNG data URL | jti=QR-30D15353
+PASS | Tampered QR token rejected with 401 INVALID_SIGNATURE | status=401 code=INVALID_SIGNATURE
+PASS | QR token rejected on rebooking endpoint with 403 WRONG_TOKEN_PURPOSE | status=403 code=WRONG_TOKEN_PURPOSE
+PASS | Inspect valid QR token returns 200 canCheckIn=true | booking=BKG-3007
+PASS | Validate valid QR token checks in BKG-3007 | travelStatus=CHECKED_IN
+PASS | Duplicate QR check-in rejected with 409 ALREADY_CHECKED_IN | status=409 code=ALREADY_CHECKED_IN
+PASS | Cancelled booking BKG-3008 QR validate rejected with 409 BOOKING_CANCELLED | status=409 code=BOOKING_CANCELLED
+PASS | Rebooking on non-disrupted BKG-3006 without force rejected with 409 FLIGHT_NOT_DISRUPTED | status=409 code=FLIGHT_NOT_DISRUPTED
+PASS | Rebooking link for disrupted BKG-3004 returns 201 | jti=RBK-1364DA8D
+PASS | Rebooking options returns available alternatives | options=5
+PASS | Rebooking confirmation updates BKG-3004 to new flight | newFlightId=FLT-1006 seat=8A
+PASS | Replay rebooking confirm rejected with 409 TOKEN_ALREADY_USED | status=409 code=TOKEN_ALREADY_USED
+PASS | GET /api/bookings/BKG-3004/tokens returns audit trail | count=1
+PASS | Regression: GET /api/pipeline/runs succeeds | count=1
+PASS | Notifications log records WhatsApp / check-in / rebooking events | count=8

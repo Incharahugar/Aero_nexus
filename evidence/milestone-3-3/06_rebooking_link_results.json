@@ -1,0 +1,218 @@
+{
+  "nonDisruptedRejected": {
+    "status": 409,
+    "data": {
+      "ok": false,
+      "code": "FLIGHT_NOT_DISRUPTED",
+      "error": "Flight AN522 is currently SCHEDULED with no active disruption. Pass force=true to generate a manual rebooking link."
+    }
+  },
+  "generate": {
+    "status": 201,
+    "data": {
+      "ok": true,
+      "jti": "RBK-1364DA8D",
+      "token": "eyJqdGkiOiJSQkstMTM2NERBOEQiLCJwdXJwb3NlIjoiUkVCT09LIiwiYm9va2luZ0lkIjoiQktHLTMwMDQiLCJwYXNzZW5nZXJJZCI6IlBBWC0yMDA0IiwiZmxpZ2h0SWQiOiJGTFQtMTAwMyIsImJvb2tpbmdSZWZlcmVuY2UiOiJBTlgyUjYiLCJpYXQiOjE3OTgwNDc1ODcsImV4cCI6MTc5ODMwNjc4N30.e717DRlVYbo9L1sVciW0i0Pd0v2QySwJ5-1Nk2ASW3I",
+      "rebookingUrl": "https://ais-dev-w25miajiqj5zgjarsghkgg-471511808050.asia-northeast1.run.app/#/rebook?token=eyJqdGkiOiJSQkstMTM2NERBOEQiLCJwdXJwb3NlIjoiUkVCT09LIiwiYm9va2luZ0lkIjoiQktHLTMwMDQiLCJwYXNzZW5nZXJJZCI6IlBBWC0yMDA0IiwiZmxpZ2h0SWQiOiJGTFQtMTAwMyIsImJvb2tpbmdSZWZlcmVuY2UiOiJBTlgyUjYiLCJpYXQiOjE3OTgwNDc1ODcsImV4cCI6MTc5ODMwNjc4N30.e717DRlVYbo9L1sVciW0i0Pd0v2QySwJ5-1Nk2ASW3I",
+      "expiresAt": "2026-12-26T17:39:47.000Z",
+      "disrupted": true,
+      "booking": {
+        "id": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "seatNumber": "18F",
+        "bookingStatus": "CONFIRMED"
+      },
+      "passenger": {
+        "id": "PAX-2004",
+        "fullName": "Rohan Kulkarni",
+        "email": "rohan.kulkarni@example.in"
+      },
+      "flight": {
+        "id": "FLT-1003",
+        "flightNumber": "AN312",
+        "route": "FRA → DXB",
+        "status": "DELAYED"
+      }
+    }
+  },
+  "options": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "alreadyUsed": false,
+      "rebookedToFlightId": null,
+      "expiresAt": "2026-12-26T17:39:47.000Z",
+      "booking": {
+        "id": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "passengerId": "PAX-2004",
+        "flightId": "FLT-1003",
+        "bookingDate": "2026-12-13T08:05:00.000Z",
+        "seatNumber": "18F",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "CHECKED_IN",
+        "createdAt": "2026-12-13T08:05:00.000Z",
+        "updatedAt": "2026-12-21T16:20:00.000Z"
+      },
+      "passenger": {
+        "id": "PAX-2004",
+        "fullName": "Rohan Kulkarni",
+        "email": "rohan.kulkarni@example.in"
+      },
+      "currentFlight": {
+        "id": "FLT-1003",
+        "flightNumber": "AN312",
+        "originAirportId": "APT-FRA-003",
+        "destinationAirportId": "APT-DXB-004",
+        "scheduledDepartureTime": "2026-12-21T19:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T19:45:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T01:25:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T02:10:00.000Z",
+        "status": "DELAYED",
+        "route": "FRA → DXB"
+      },
+      "options": [
+        {
+          "flightId": "FLT-1006",
+          "flightNumber": "AN609",
+          "originIata": "HND",
+          "destinationIata": "JFK",
+          "route": "HND → JFK",
+          "scheduledDepartureTime": "2026-12-21T11:20:00.000Z",
+          "estimatedDepartureTime": "2026-12-21T11:28:00.000Z",
+          "scheduledArrivalTime": "2026-12-22T00:05:00.000Z",
+          "status": "DEPARTED",
+          "matchTier": "NETWORK_ALTERNATIVE",
+          "suggestedSeat": "8A",
+          "rank": 1
+        },
+        {
+          "flightId": "FLT-1001",
+          "flightNumber": "AN101",
+          "originIata": "JFK",
+          "destinationIata": "LHR",
+          "route": "JFK → LHR",
+          "scheduledDepartureTime": "2026-12-21T14:00:00.000Z",
+          "estimatedDepartureTime": "2026-12-21T14:05:00.000Z",
+          "scheduledArrivalTime": "2026-12-21T21:10:00.000Z",
+          "status": "IN_AIR",
+          "matchTier": "NETWORK_ALTERNATIVE",
+          "suggestedSeat": "8A",
+          "rank": 1
+        },
+        {
+          "flightId": "FLT-1002",
+          "flightNumber": "AN204",
+          "originIata": "LHR",
+          "destinationIata": "FRA",
+          "route": "LHR → FRA",
+          "scheduledDepartureTime": "2026-12-21T16:30:00.000Z",
+          "estimatedDepartureTime": "2026-12-21T16:30:00.000Z",
+          "scheduledArrivalTime": "2026-12-21T18:10:00.000Z",
+          "status": "BOARDING",
+          "matchTier": "NETWORK_ALTERNATIVE",
+          "suggestedSeat": "8A",
+          "rank": 1
+        },
+        {
+          "flightId": "FLT-1005",
+          "flightNumber": "AN522",
+          "originIata": "SIN",
+          "destinationIata": "HND",
+          "route": "SIN → HND",
+          "scheduledDepartureTime": "2026-12-21T22:10:00.000Z",
+          "estimatedDepartureTime": "2026-12-21T22:10:00.000Z",
+          "scheduledArrivalTime": "2026-12-22T05:05:00.000Z",
+          "status": "SCHEDULED",
+          "matchTier": "NETWORK_ALTERNATIVE",
+          "suggestedSeat": "8A",
+          "rank": 1
+        },
+        {
+          "flightId": "FLT-1007",
+          "flightNumber": "AN730",
+          "originIata": "LHR",
+          "destinationIata": "JFK",
+          "route": "LHR → JFK",
+          "scheduledDepartureTime": "2026-12-22T09:00:00.000Z",
+          "estimatedDepartureTime": "2026-12-22T09:00:00.000Z",
+          "scheduledArrivalTime": "2026-12-22T17:15:00.000Z",
+          "status": "SCHEDULED",
+          "matchTier": "NETWORK_ALTERNATIVE",
+          "suggestedSeat": "8A",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "confirm": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "status": "REBOOKED",
+      "message": "Booking ANX2R6 rebooked onto AN609 (HND → JFK), seat 8A.",
+      "previousFlightId": "FLT-1003",
+      "rebookedAt": "2026-12-23T17:39:47.364Z",
+      "booking": {
+        "id": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "passengerId": "PAX-2004",
+        "flightId": "FLT-1006",
+        "bookingDate": "2026-12-13T08:05:00.000Z",
+        "seatNumber": "8A",
+        "bookingStatus": "CONFIRMED",
+        "travelStatus": "UPCOMING",
+        "createdAt": "2026-12-13T08:05:00.000Z",
+        "updatedAt": "2026-12-23T17:39:47.364Z"
+      },
+      "passenger": {
+        "id": "PAX-2004",
+        "fullName": "Rohan Kulkarni",
+        "email": "rohan.kulkarni@example.in"
+      },
+      "newFlight": {
+        "id": "FLT-1006",
+        "flightNumber": "AN609",
+        "originAirportId": "APT-HND-006",
+        "destinationAirportId": "APT-JFK-001",
+        "scheduledDepartureTime": "2026-12-21T11:20:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T11:28:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T00:05:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T00:12:00.000Z",
+        "status": "DEPARTED",
+        "route": "HND → JFK"
+      }
+    }
+  },
+  "replayRejected": {
+    "status": 409,
+    "data": {
+      "ok": false,
+      "code": "TOKEN_ALREADY_USED",
+      "error": "This rebooking link has already been used.",
+      "rebookedToFlightId": "FLT-1006"
+    }
+  },
+  "bookingTokens": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "items": [
+        {
+          "jti": "RBK-1364DA8D",
+          "purpose": "REBOOK",
+          "bookingId": "BKG-3004",
+          "passengerId": "PAX-2004",
+          "flightId": "FLT-1003",
+          "bookingReference": "ANX2R6",
+          "tokenPreview": "eyJqdGkiOiJSQk…2ASW3I",
+          "createdAt": "2026-12-23T17:39:47.000Z",
+          "expiresAt": "2026-12-26T17:39:47.000Z",
+          "usedAt": "2026-12-23T17:39:47.364Z",
+          "usedAction": "REBOOKED",
+          "rebookedToFlightId": "FLT-1006"
+        }
+      ]
+    }
+  }
+}

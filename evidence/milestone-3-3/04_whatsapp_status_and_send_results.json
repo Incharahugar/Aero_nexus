@@ -1,0 +1,202 @@
+{
+  "status": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "backend": "express",
+      "configured": false,
+      "mode": "SIMULATED",
+      "senderConfigured": false,
+      "timeoutMs": 12000,
+      "missingEnvVars": [
+        "TWILIO_ACCOUNT_SID",
+        "TWILIO_AUTH_TOKEN",
+        "TWILIO_WHATSAPP_FROM"
+      ],
+      "supportedEvents": [
+        "FLIGHT_DELAY",
+        "FLIGHT_CANCELLATION",
+        "DISRUPTION_ALERT",
+        "RECOVERY_PLAN",
+        "REBOOKING_UPDATE"
+      ],
+      "messagesSentCount": 0
+    }
+  },
+  "invalidPhoneRejected": {
+    "status": 400,
+    "data": {
+      "ok": false,
+      "code": "INVALID_PHONE_NUMBER",
+      "error": "Phone number must be in valid international E.164 format (e.g., +14155550199)."
+    }
+  },
+  "delaySend": {
+    "status": 201,
+    "data": {
+      "ok": true,
+      "item": {
+        "id": "WA-BA4CF950",
+        "eventType": "FLIGHT_DELAY",
+        "passengerId": "PAX-2004",
+        "passengerName": "Rohan Kulkarni",
+        "bookingId": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "toPhone": "+14155550199",
+        "messageBody": "AeroNexus Update — Hello Rohan Kulkarni, flight AN312 (FRA → DXB) (Ref: ANX2R6) is currently DELAYED. Current estimated delay: 45 min.\nNote: Reassigned to priority departure window and meal voucher issued.",
+        "provider": "twilio-simulated",
+        "mode": "SIMULATED",
+        "twilioMessageSid": "SIM-7B9BC38C14EE",
+        "deliveryStatus": "SIMULATED_SENT",
+        "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+        "includedLink": null,
+        "createdAt": "2026-12-23T17:39:47.106Z",
+        "updatedAt": "2026-12-23T17:39:47.106Z"
+      }
+    }
+  },
+  "cancellationSend": {
+    "status": 201,
+    "data": {
+      "ok": true,
+      "item": {
+        "id": "WA-45CE3DC2",
+        "eventType": "FLIGHT_CANCELLATION",
+        "passengerId": "PAX-2004",
+        "passengerName": "Rohan Kulkarni",
+        "bookingId": "BKG-3008",
+        "bookingReference": "ANX3Y5",
+        "flightId": "FLT-1008",
+        "flightNumber": "AN815",
+        "toPhone": "+447700900123",
+        "messageBody": "AeroNexus Alert — Hello Rohan Kulkarni, flight AN815 (SIN → DXB) (Ref: ANX3Y5) has been CANCELLED. Please review available rebooking options.",
+        "provider": "twilio-simulated",
+        "mode": "SIMULATED",
+        "twilioMessageSid": "SIM-372908937F66",
+        "deliveryStatus": "SIMULATED_SENT",
+        "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+        "includedLink": null,
+        "createdAt": "2026-12-23T17:39:47.143Z",
+        "updatedAt": "2026-12-23T17:39:47.143Z"
+      }
+    }
+  },
+  "recoverySend": {
+    "status": 201,
+    "data": {
+      "ok": true,
+      "item": {
+        "id": "WA-4A039685",
+        "eventType": "RECOVERY_PLAN",
+        "passengerId": "PAX-2004",
+        "passengerName": "Rohan Kulkarni",
+        "bookingId": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "toPhone": "+14155550199",
+        "messageBody": "AeroNexus Recovery Update — Hello Rohan Kulkarni, our operations team has prepared a recovery plan for flight AN312 (FRA → DXB) (Ref: ANX2R6).\nNote: Transfer to Gate B14; baggage auto-routed.",
+        "provider": "twilio-simulated",
+        "mode": "SIMULATED",
+        "twilioMessageSid": "SIM-91E17FB8F2C5",
+        "deliveryStatus": "SIMULATED_SENT",
+        "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+        "includedLink": null,
+        "createdAt": "2026-12-23T17:39:47.152Z",
+        "updatedAt": "2026-12-23T17:39:47.152Z"
+      }
+    }
+  },
+  "refreshStatus": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "item": {
+        "id": "WA-BA4CF950",
+        "eventType": "FLIGHT_DELAY",
+        "passengerId": "PAX-2004",
+        "passengerName": "Rohan Kulkarni",
+        "bookingId": "BKG-3004",
+        "bookingReference": "ANX2R6",
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "toPhone": "+14155550199",
+        "messageBody": "AeroNexus Update — Hello Rohan Kulkarni, flight AN312 (FRA → DXB) (Ref: ANX2R6) is currently DELAYED. Current estimated delay: 45 min.\nNote: Reassigned to priority departure window and meal voucher issued.",
+        "provider": "twilio-simulated",
+        "mode": "SIMULATED",
+        "twilioMessageSid": "SIM-7B9BC38C14EE",
+        "deliveryStatus": "SIMULATED_SENT",
+        "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+        "includedLink": null,
+        "createdAt": "2026-12-23T17:39:47.106Z",
+        "updatedAt": "2026-12-23T17:39:47.106Z"
+      },
+      "note": "Simulated message; no live Twilio status available."
+    }
+  },
+  "logCount": 3,
+  "messages": [
+    {
+      "id": "WA-4A039685",
+      "eventType": "RECOVERY_PLAN",
+      "passengerId": "PAX-2004",
+      "passengerName": "Rohan Kulkarni",
+      "bookingId": "BKG-3004",
+      "bookingReference": "ANX2R6",
+      "flightId": "FLT-1003",
+      "flightNumber": "AN312",
+      "toPhone": "+14155550199",
+      "messageBody": "AeroNexus Recovery Update — Hello Rohan Kulkarni, our operations team has prepared a recovery plan for flight AN312 (FRA → DXB) (Ref: ANX2R6).\nNote: Transfer to Gate B14; baggage auto-routed.",
+      "provider": "twilio-simulated",
+      "mode": "SIMULATED",
+      "twilioMessageSid": "SIM-91E17FB8F2C5",
+      "deliveryStatus": "SIMULATED_SENT",
+      "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+      "includedLink": null,
+      "createdAt": "2026-12-23T17:39:47.152Z",
+      "updatedAt": "2026-12-23T17:39:47.152Z"
+    },
+    {
+      "id": "WA-45CE3DC2",
+      "eventType": "FLIGHT_CANCELLATION",
+      "passengerId": "PAX-2004",
+      "passengerName": "Rohan Kulkarni",
+      "bookingId": "BKG-3008",
+      "bookingReference": "ANX3Y5",
+      "flightId": "FLT-1008",
+      "flightNumber": "AN815",
+      "toPhone": "+447700900123",
+      "messageBody": "AeroNexus Alert — Hello Rohan Kulkarni, flight AN815 (SIN → DXB) (Ref: ANX3Y5) has been CANCELLED. Please review available rebooking options.",
+      "provider": "twilio-simulated",
+      "mode": "SIMULATED",
+      "twilioMessageSid": "SIM-372908937F66",
+      "deliveryStatus": "SIMULATED_SENT",
+      "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+      "includedLink": null,
+      "createdAt": "2026-12-23T17:39:47.143Z",
+      "updatedAt": "2026-12-23T17:39:47.143Z"
+    },
+    {
+      "id": "WA-BA4CF950",
+      "eventType": "FLIGHT_DELAY",
+      "passengerId": "PAX-2004",
+      "passengerName": "Rohan Kulkarni",
+      "bookingId": "BKG-3004",
+      "bookingReference": "ANX2R6",
+      "flightId": "FLT-1003",
+      "flightNumber": "AN312",
+      "toPhone": "+14155550199",
+      "messageBody": "AeroNexus Update — Hello Rohan Kulkarni, flight AN312 (FRA → DXB) (Ref: ANX2R6) is currently DELAYED. Current estimated delay: 45 min.\nNote: Reassigned to priority departure window and meal voucher issued.",
+      "provider": "twilio-simulated",
+      "mode": "SIMULATED",
+      "twilioMessageSid": "SIM-7B9BC38C14EE",
+      "deliveryStatus": "SIMULATED_SENT",
+      "errorMessage": "Twilio credentials not configured; message was simulated safely (NOT sent through Twilio).",
+      "includedLink": null,
+      "createdAt": "2026-12-23T17:39:47.106Z",
+      "updatedAt": "2026-12-23T17:39:47.106Z"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# AeroNexus Flask Backend Dependencies (Python 3.11+)
+# Install in a clean virtual environment from the backend/ directory:
+#   python -m venv .venv
+#   # Windows: .\.venv\Scripts\Activate.ps1
+#   # macOS/Linux: source .venv/bin/activate
+#   python -m pip install --upgrade pip
+#   python -m pip install -r requirements.txt
+# Verify resolution after install:
+#   python -m pip check
+
+# Core web framework & CORS
+Flask>=3.0.0,<4.0.0
+Werkzeug>=3.0.0,<4.0.0
+flask-cors>=4.0.0,<6.0.0
+
+# Database ORM & schema migrations
+SQLAlchemy>=2.0.0,<3.0.0
+Flask-SQLAlchemy>=3.1.0,<4.0.0
+Flask-Migrate>=4.0.0,<5.0.0
+alembic>=1.13.0,<2.0.0
+
+# Configuration, JWT auth & outbound HTTP integrations (OpenSky, Gemini, Groq, Twilio)
+python-dotenv>=1.0.0,<2.0.0
+PyJWT>=2.9.0,<3.0.0
+requests>=2.31.0,<3.0.0
+
+# Six-agent LangGraph pipeline & SVG QR check-in generation (SvgPathImage; Pillow not required)
+langgraph>=0.2.0,<1.0.0
+qrcode>=7.4.2,<9.0.0
+
+# Automated test runner (backend/tests/*)
+pytest>=8.0.0,<9.0.0
+
+# Optional PostgreSQL driver when switching DATABASE_URL away from SQLite:
+# psycopg[binary]>=3.1.0,<4.0.0
+
+# Production WSGI servers:
+# Windows (pure-Python WSGI server):
+#   waitress>=3.0.0,<4.0.0
+# Linux / container deployments:
+#   gunicorn>=22.0.0,<24.0.0

@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "runId": "WF-B8056C1A",
+  "agentId": "flight_delay_agent",
+  "executionStatus": {
+    "status": "COMPLETED",
+    "startedAt": "2026-12-23T16:45:27.490Z",
+    "completedAt": "2026-12-23T16:45:27.490Z",
+    "durationMs": 0
+  },
+  "output": {
+    "agentId": "flight_delay_agent",
+    "agentName": "Flight Delay Agent",
+    "analyzedFlights": 9,
+    "disruptedCount": 4,
+    "disruptedFlightIds": [
+      "FLT-1001",
+      "FLT-1003",
+      "FLT-1008",
+      "FLT-1009"
+    ],
+    "highestSeverity": "CRITICAL",
+    "thresholdsUsed": {
+      "delayThresholdMinutes": 15,
+      "significantDelayThresholdMinutes": 30,
+      "majorDelayThresholdMinutes": 60
+    },
+    "findings": [
+      {
+        "flightId": "FLT-1001",
+        "flightNumber": "AN101",
+        "route": "JFK->LHR",
+        "status": "IN_AIR",
+        "departureDelayMinutes": 5,
+        "arrivalDelayMinutes": 5,
+        "severity": "MEDIUM",
+        "linkedDisruptionIds": [
+          "DIS-6003"
+        ],
+        "summary": "Flight AN101 (JFK->LHR) is IN_AIR with 5m departure delay (MEDIUM)."
+      },
+      {
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "route": "FRA->DXB",
+        "status": "DELAYED",
+        "departureDelayMinutes": 45,
+        "arrivalDelayMinutes": 45,
+        "severity": "HIGH",
+        "linkedDisruptionIds": [
+          "DIS-6001"
+        ],
+        "summary": "Flight AN312 (FRA->DXB) is DELAYED with 45m departure delay (HIGH)."
+      },
+      {
+        "flightId": "FLT-1008",
+        "flightNumber": "AN815",
+        "route": "SIN->DXB",
+        "status": "CANCELLED",
+        "departureDelayMinutes": 0,
+        "arrivalDelayMinutes": 0,
+        "severity": "CRITICAL",
+        "linkedDisruptionIds": [
+          "DIS-6001",
+          "DIS-6002"
+        ],
+        "summary": "Flight AN815 (SIN->DXB) is CANCELLED with 0m departure delay (CRITICAL)."
+      },
+      {
+        "flightId": "FLT-1009",
+        "flightNumber": "AN910",
+        "route": "DXB->LHR",
+        "status": "DIVERTED",
+        "departureDelayMinutes": 20,
+        "arrivalDelayMinutes": 75,
+        "severity": "CRITICAL",
+        "linkedDisruptionIds": [],
+        "summary": "Flight AN910 (DXB->LHR) is DIVERTED with 20m departure delay (CRITICAL)."
+      }
+    ],
+    "recommendations": [
+      "Monitor departure sequence for AN101 (5m delay) to prevent escalation.",
+      "Monitor departure sequence for AN312 (45m delay) to prevent escalation.",
+      "Initiate aircraft swap evaluation and slot release for cancelled flight AN815.",
+      "Coordinate diversion recovery slot and onward positioning for flight AN910."
+    ],
+    "summary": "Analyzed 9 flight(s); identified 4 disrupted flight(s)."
+  }
+}

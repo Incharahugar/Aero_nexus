@@ -1,0 +1,109 @@
+{
+  "triggerRequest": {
+    "method": "POST",
+    "path": "/api/simulations/trigger",
+    "body": {
+      "scenario": "WEATHER_HOLD",
+      "flightId": "FLT-1002",
+      "delayMinutes": 80,
+      "reason": "Simulated convective storm arrival hold for Milestone 3.1.3 test."
+    }
+  },
+  "triggerResponse": {
+    "httpStatus": 201,
+    "body": {
+      "ok": true,
+      "backend": "express",
+      "simulationId": "SIM-8DFE5697",
+      "scenario": "WEATHER_HOLD",
+      "status": "COMPLETED",
+      "summary": "Simulated WEATHER_HOLD for flight AN204 (HIGH).",
+      "affectedFlight": {
+        "id": "FLT-1002",
+        "flightNumber": "AN204",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-FRA-003",
+        "scheduledDepartureTime": "2026-12-21T16:30:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T17:50:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T18:10:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T19:30:00.000Z",
+        "status": "DELAYED"
+      },
+      "affectedGate": null,
+      "disruption": {
+        "id": "DIS-SIM-E6D19666",
+        "disruptionType": "WEATHER",
+        "severity": "HIGH",
+        "affectedFlightIds": [
+          "FLT-1002"
+        ],
+        "rootCause": "[WEATHER_HOLD] Simulated convective storm arrival hold for Milestone 3.1.3 test.",
+        "description": "Simulated convective storm arrival hold for Milestone 3.1.3 test.",
+        "status": "ACTIVE",
+        "reportedAt": "2026-12-23T15:59:41.099Z",
+        "updatedAt": "2026-12-23T15:59:41.099Z",
+        "flightNumber": "AN204",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-FRA-003",
+        "delayDurationMinutes": 80,
+        "detectionReason": "Triggered simulation SIM-8DFE5697 (WEATHER_HOLD): Simulated convective storm arrival hold for Milestone 3.1.3 test.",
+        "detectionRuleCode": "MANUAL_SIMULATION",
+        "detectedByEngine": false
+      },
+      "notification": {
+        "id": "NTF-D1427D51",
+        "title": "Simulation triggered: WEATHER_HOLD on AN204",
+        "message": "Simulated convective storm arrival hold for Milestone 3.1.3 test. (Severity: HIGH, delay: 80 min).",
+        "severity": "HIGH",
+        "category": "SIMULATION",
+        "status": "UNREAD",
+        "relatedEntityType": "disruption",
+        "relatedEntityId": "DIS-SIM-E6D19666",
+        "createdAt": "2026-12-23T15:59:41.099Z",
+        "readAt": null
+      },
+      "historyEntry": {
+        "id": "DET-SIM-7D6A1CFF",
+        "ruleCode": "MANUAL_SIMULATION",
+        "ruleLabel": "Simulation: WEATHER_HOLD",
+        "flightId": "FLT-1002",
+        "flightNumber": "AN204",
+        "disruptionId": "DIS-SIM-E6D19666",
+        "action": "MANUAL_SIMULATED",
+        "detectionReason": "SIM-8DFE5697 - Simulated convective storm arrival hold for Milestone 3.1.3 test.",
+        "delayMinutes": 80,
+        "timestamp": "2026-12-23T15:59:41.099Z"
+      },
+      "timestamp": "2026-12-23T15:59:41.099Z"
+    }
+  },
+  "listResponse": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "backend": "express",
+      "scenarios": [
+        "DELAY_SPIKE",
+        "WEATHER_HOLD",
+        "GATE_OUTAGE",
+        "CANCEL_FLIGHT",
+        "DIVERT_FLIGHT",
+        "CUSTOM"
+      ],
+      "items": [
+        {
+          "id": "DET-SIM-7D6A1CFF",
+          "ruleCode": "MANUAL_SIMULATION",
+          "ruleLabel": "Simulation: WEATHER_HOLD",
+          "flightId": "FLT-1002",
+          "flightNumber": "AN204",
+          "disruptionId": "DIS-SIM-E6D19666",
+          "action": "MANUAL_SIMULATED",
+          "detectionReason": "SIM-8DFE5697 - Simulated convective storm arrival hold for Milestone 3.1.3 test.",
+          "delayMinutes": 80,
+          "timestamp": "2026-12-23T15:59:41.099Z"
+        }
+      ]
+    }
+  }
+}

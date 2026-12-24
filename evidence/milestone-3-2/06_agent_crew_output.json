@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "runId": "WF-B8056C1A",
+  "agentId": "crew_agent",
+  "executionStatus": {
+    "status": "COMPLETED",
+    "startedAt": "2026-12-23T16:45:27.503Z",
+    "completedAt": "2026-12-23T16:45:27.503Z",
+    "durationMs": 0
+  },
+  "output": {
+    "agentId": "crew_agent",
+    "agentName": "Crew Agent",
+    "totalCrew": 6,
+    "affectedCrewCount": 3,
+    "conflictsCount": 0,
+    "standbyPoolCount": 1,
+    "affectedCrew": [
+      {
+        "crewId": "CRW-5001",
+        "employeeCode": "EMP-1042",
+        "fullName": "Capt. Claire Bennett",
+        "role": "CAPTAIN",
+        "baseAirportId": "APT-JFK-001",
+        "status": "ON_DUTY",
+        "assignedFlightId": "FLT-1001",
+        "assignedFlightNumber": "AN101",
+        "flightStatus": "IN_AIR",
+        "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT"
+      },
+      {
+        "crewId": "CRW-5002",
+        "employeeCode": "EMP-1088",
+        "fullName": "FO Tomas Novak",
+        "role": "FIRST_OFFICER",
+        "baseAirportId": "APT-LHR-002",
+        "status": "ON_DUTY",
+        "assignedFlightId": "FLT-1001",
+        "assignedFlightNumber": "AN101",
+        "flightStatus": "IN_AIR",
+        "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT"
+      },
+      {
+        "crewId": "CRW-5003",
+        "employeeCode": "EMP-2104",
+        "fullName": "Amira Al-Mansoori",
+        "role": "PURSER",
+        "baseAirportId": "APT-DXB-004",
+        "status": "ACTIVE",
+        "assignedFlightId": "FLT-1003",
+        "assignedFlightNumber": "AN312",
+        "flightStatus": "DELAYED",
+        "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT"
+      }
+    ],
+    "conflicts": [],
+    "standbyPool": [
+      {
+        "crewId": "CRW-5005",
+        "fullName": "Priya Subramanian",
+        "role": "FLIGHT_ENGINEER",
+        "baseAirportId": "APT-SIN-005",
+        "status": "STANDBY"
+      }
+    ],
+    "recommendations": [
+      "Monitor flight-duty-time limits for 3 crew member(s) tied to disrupted flights.",
+      "Alert standby/unassigned reserve crew pool: Priya Subramanian (FLIGHT_ENGINEER)."
+    ],
+    "summary": "Reviewed 6 crew member(s): 3 impacted, 0 scheduling conflict(s), 1 standby/unassigned."
+  }
+}

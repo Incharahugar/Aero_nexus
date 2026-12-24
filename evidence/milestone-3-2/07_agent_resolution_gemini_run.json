@@ -1,0 +1,497 @@
+{
+  "ok": true,
+  "run": {
+    "runId": "WF-D0DD967E",
+    "engine": "langgraph-js",
+    "backend": "express",
+    "status": "COMPLETED",
+    "input": {
+      "flightId": null,
+      "disruptionId": "DIS-6001",
+      "useGeminiSummary": true
+    },
+    "expectedOrder": [
+      "flight_delay_agent",
+      "passenger_agent",
+      "gate_agent",
+      "baggage_agent",
+      "crew_agent",
+      "resolution_agent"
+    ],
+    "executionOrder": [
+      "flight_delay_agent",
+      "passenger_agent",
+      "gate_agent",
+      "baggage_agent",
+      "crew_agent",
+      "resolution_agent"
+    ],
+    "agentStatuses": {
+      "flight_delay_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.579Z",
+        "completedAt": "2026-12-23T16:45:27.579Z",
+        "durationMs": 0
+      },
+      "passenger_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.587Z",
+        "completedAt": "2026-12-23T16:45:27.587Z",
+        "durationMs": 0
+      },
+      "gate_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.590Z",
+        "completedAt": "2026-12-23T16:45:27.590Z",
+        "durationMs": 0
+      },
+      "baggage_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.591Z",
+        "completedAt": "2026-12-23T16:45:27.591Z",
+        "durationMs": 0
+      },
+      "crew_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.593Z",
+        "completedAt": "2026-12-23T16:45:27.593Z",
+        "durationMs": 0
+      },
+      "resolution_agent": {
+        "status": "COMPLETED",
+        "startedAt": "2026-12-23T16:45:27.594Z",
+        "completedAt": "2026-12-23T16:45:48.025Z",
+        "durationMs": 20431
+      }
+    },
+    "agentOutputs": {
+      "flight_delay_agent": {
+        "agentId": "flight_delay_agent",
+        "agentName": "Flight Delay Agent",
+        "analyzedFlights": 2,
+        "disruptedCount": 2,
+        "disruptedFlightIds": [
+          "FLT-1003",
+          "FLT-1008"
+        ],
+        "highestSeverity": "CRITICAL",
+        "thresholdsUsed": {
+          "delayThresholdMinutes": 15,
+          "significantDelayThresholdMinutes": 30,
+          "majorDelayThresholdMinutes": 60
+        },
+        "findings": [
+          {
+            "flightId": "FLT-1003",
+            "flightNumber": "AN312",
+            "route": "FRA->DXB",
+            "status": "DELAYED",
+            "departureDelayMinutes": 45,
+            "arrivalDelayMinutes": 45,
+            "severity": "HIGH",
+            "linkedDisruptionIds": [
+              "DIS-6001"
+            ],
+            "summary": "Flight AN312 (FRA->DXB) is DELAYED with 45m departure delay (HIGH)."
+          },
+          {
+            "flightId": "FLT-1008",
+            "flightNumber": "AN815",
+            "route": "SIN->DXB",
+            "status": "CANCELLED",
+            "departureDelayMinutes": 0,
+            "arrivalDelayMinutes": 0,
+            "severity": "CRITICAL",
+            "linkedDisruptionIds": [
+              "DIS-6001",
+              "DIS-6002"
+            ],
+            "summary": "Flight AN815 (SIN->DXB) is CANCELLED with 0m departure delay (CRITICAL)."
+          }
+        ],
+        "recommendations": [
+          "Monitor departure sequence for AN312 (45m delay) to prevent escalation.",
+          "Initiate aircraft swap evaluation and slot release for cancelled flight AN815."
+        ],
+        "summary": "Analyzed 2 flight(s); identified 2 disrupted flight(s)."
+      },
+      "passenger_agent": {
+        "agentId": "passenger_agent",
+        "agentName": "Passenger Agent",
+        "impactedBookingsCount": 1,
+        "highOrCriticalCount": 1,
+        "impactedPassengers": [
+          {
+            "bookingId": "BKG-3004",
+            "bookingReference": "ANX2R6",
+            "passengerId": "PAX-2004",
+            "passengerName": "Rohan Kulkarni",
+            "flightId": "FLT-1003",
+            "flightNumber": "AN312",
+            "seatNumber": "18F",
+            "bookingStatus": "CONFIRMED",
+            "travelStatus": "CHECKED_IN",
+            "impactLevel": "HIGH"
+          }
+        ],
+        "recommendations": [
+          "Send SMS/email gate and revised departure updates immediately to checked-in and boarded passengers.",
+          "Prioritize connection protection across 1 active booking(s) affected by disrupted flights."
+        ],
+        "summary": "Identified 1 impacted active booking(s) (1 HIGH/CRITICAL impact) across 2 disrupted flight(s)."
+      },
+      "gate_agent": {
+        "agentId": "gate_agent",
+        "agentName": "Gate Agent",
+        "totalGates": 6,
+        "availableGatesCount": 2,
+        "unavailableGatesCount": 1,
+        "affectedGatesCount": 2,
+        "affectedGates": [
+          {
+            "gateId": "GTE-FRA-Z18",
+            "airportId": "APT-FRA-003",
+            "terminal": "Terminal 1",
+            "gateCode": "Z18",
+            "status": "OCCUPIED",
+            "assignedFlightId": "FLT-1003",
+            "assignedFlightNumber": "AN312",
+            "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT",
+            "alternativeGates": []
+          },
+          {
+            "gateId": "GTE-HND-112",
+            "airportId": "APT-HND-006",
+            "terminal": "Terminal 3",
+            "gateCode": "112",
+            "status": "MAINTENANCE",
+            "assignedFlightId": null,
+            "assignedFlightNumber": null,
+            "issue": "MAINTENANCE_OR_CLOSED",
+            "alternativeGates": []
+          }
+        ],
+        "recommendations": [
+          "Retain Gate Z18 for AN312 (no spare AVAILABLE gates recorded at APT-FRA-003)."
+        ],
+        "summary": "Evaluated 6 gate(s): 2 available, 1 maintenance/closed, 2 requiring attention."
+      },
+      "baggage_agent": {
+        "agentId": "baggage_agent",
+        "agentName": "Baggage Agent",
+        "totalBaggageRecords": 6,
+        "impactedCount": 1,
+        "handlingIssuesCount": 1,
+        "totalImpactedWeightKg": 28.2,
+        "impactedBaggage": [
+          {
+            "baggageId": "BAG-4004",
+            "tagNumber": "ANX-884034",
+            "bookingId": "BKG-3004",
+            "passengerId": "PAX-2004",
+            "flightId": "FLT-1003",
+            "flightNumber": "AN312",
+            "flightStatus": "DELAYED",
+            "weightKg": 28.2,
+            "baggageType": "OVERSIZED",
+            "status": "DELAYED",
+            "onDisruptedFlight": true,
+            "hasHandlingIssue": true
+          }
+        ],
+        "recommendations": [
+          "Escalate DELAYED/LOST baggage tags to baggage tracing desk and confirm courier delivery window.",
+          "Flag OVERSIZED/SPECIAL items for manual ramp transfer during gate changes or tight turnarounds."
+        ],
+        "summary": "Scanned 6 baggage item(s): 1 impacted (28.2 kg total, 1 DELAYED/LOST)."
+      },
+      "crew_agent": {
+        "agentId": "crew_agent",
+        "agentName": "Crew Agent",
+        "totalCrew": 6,
+        "affectedCrewCount": 1,
+        "conflictsCount": 0,
+        "standbyPoolCount": 1,
+        "affectedCrew": [
+          {
+            "crewId": "CRW-5003",
+            "employeeCode": "EMP-2104",
+            "fullName": "Amira Al-Mansoori",
+            "role": "PURSER",
+            "baseAirportId": "APT-DXB-004",
+            "status": "ACTIVE",
+            "assignedFlightId": "FLT-1003",
+            "assignedFlightNumber": "AN312",
+            "flightStatus": "DELAYED",
+            "issue": "ASSIGNED_TO_DISRUPTED_FLIGHT"
+          }
+        ],
+        "conflicts": [],
+        "standbyPool": [
+          {
+            "crewId": "CRW-5005",
+            "fullName": "Priya Subramanian",
+            "role": "FLIGHT_ENGINEER",
+            "baseAirportId": "APT-SIN-005",
+            "status": "STANDBY"
+          }
+        ],
+        "recommendations": [
+          "Monitor flight-duty-time limits for 1 crew member(s) tied to disrupted flights.",
+          "Alert standby/unassigned reserve crew pool: Priya Subramanian (FLIGHT_ENGINEER)."
+        ],
+        "summary": "Reviewed 6 crew member(s): 1 impacted, 0 scheduling conflict(s), 1 standby/unassigned."
+      },
+      "resolution_agent": {
+        "agentId": "resolution_agent",
+        "agentName": "Resolution Agent",
+        "executionMode": "RECOMMENDATION_ONLY",
+        "overallPriority": "CRITICAL",
+        "affectedFlightIds": [
+          "FLT-1003",
+          "FLT-1008"
+        ],
+        "impactSummary": {
+          "disruptedFlights": 2,
+          "impactedBookings": 1,
+          "affectedGates": 2,
+          "impactedBaggage": 1,
+          "affectedCrew": 1,
+          "conflictsDetected": 0
+        },
+        "conflictsDetected": [],
+        "prioritizedActions": [
+          {
+            "id": "ACT-FLT-1",
+            "sourceAgent": "Flight Delay Agent",
+            "priority": "CRITICAL",
+            "action": "Monitor departure sequence for AN312 (45m delay) to prevent escalation.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-FLT-2",
+            "sourceAgent": "Flight Delay Agent",
+            "priority": "CRITICAL",
+            "action": "Initiate aircraft swap evaluation and slot release for cancelled flight AN815.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-PAX-1",
+            "sourceAgent": "Passenger Agent",
+            "priority": "HIGH",
+            "action": "Send SMS/email gate and revised departure updates immediately to checked-in and boarded passengers.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-PAX-2",
+            "sourceAgent": "Passenger Agent",
+            "priority": "HIGH",
+            "action": "Prioritize connection protection across 1 active booking(s) affected by disrupted flights.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-GTE-1",
+            "sourceAgent": "Gate Agent",
+            "priority": "HIGH",
+            "action": "Retain Gate Z18 for AN312 (no spare AVAILABLE gates recorded at APT-FRA-003).",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-BAG-1",
+            "sourceAgent": "Baggage Agent",
+            "priority": "HIGH",
+            "action": "Escalate DELAYED/LOST baggage tags to baggage tracing desk and confirm courier delivery window.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-BAG-2",
+            "sourceAgent": "Baggage Agent",
+            "priority": "HIGH",
+            "action": "Flag OVERSIZED/SPECIAL items for manual ramp transfer during gate changes or tight turnarounds.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-CRW-1",
+            "sourceAgent": "Crew Agent",
+            "priority": "MEDIUM",
+            "action": "Monitor flight-duty-time limits for 1 crew member(s) tied to disrupted flights.",
+            "status": "RECOMMENDED"
+          },
+          {
+            "id": "ACT-CRW-2",
+            "sourceAgent": "Crew Agent",
+            "priority": "MEDIUM",
+            "action": "Alert standby/unassigned reserve crew pool: Priya Subramanian (FLIGHT_ENGINEER).",
+            "status": "RECOMMENDED"
+          }
+        ],
+        "geminiSynthesisStatus": "COMPLETED",
+        "geminiSynthesis": {
+          "model": "gemini-helium",
+          "executiveSummary": "A high-severity air traffic disruption has introduced a 45-minute delay affecting AeroNexus flights AN312 and AN815. Immediate priorities are stabilizing gate assignments across two available gates while avoiding two constrained gates, protecting one high-to-critical passenger booking, tracing one delayed 28.2 kg bag, and keeping standby crew ready to cover one impacted crew member.",
+          "riskLevel": "HIGH",
+          "operationalImpact": "Gate flexibility is tight with one gate closed for maintenance and two requiring attention, leaving only two available gates to absorb AN312 and AN815 schedule shifts. One active passenger booking faces high-to-critical connection or itinerary risk from the 45-minute slip, while one 28.2 kg baggage item is flagged as delayed or lost and requires manual intervention. One crew member is impacted by the delay, though zero scheduling conflicts and one available standby crew member keep onward rotation risk manageable if acted on early.",
+          "passengerCommunicationTip": "Inform passengers on AN312 and AN815 of the 45-minute air traffic delay with updated departure estimates and confirmed gate numbers, send direct proactive rebooking or protection options to the high-priority booking holder, and issue a dedicated baggage status notification regarding the delayed 28.2 kg item with claim and delivery instructions.",
+          "recommendedActions": [
+            {
+              "recoveryStrategy": "ATFM Slot Coordination and Gate Reallocation",
+              "actionDescription": "Coordinate revised departure slots with air traffic control for AN312 and AN815 and assign both flights to the two currently available gates, bypassing the maintenance-closed gate and the two gates requiring attention until cleared.",
+              "assignedTeam": "Airport Operations Control Center",
+              "priority": "HIGH",
+              "estimatedRecoveryTime": "20 minutes"
+            },
+            {
+              "recoveryStrategy": "High-Priority Passenger Recovery",
+              "actionDescription": "Review the one high-to-critical active booking affected across AN312 and AN815, confirm onward connection viability against the 45-minute delay, and proactively protect the passenger on the next confirmed AeroNexus service or arrange expedited transfer support.",
+              "assignedTeam": "Passenger Services and Irregular Operations Desk",
+              "priority": "CRITICAL",
+              "estimatedRecoveryTime": "15 minutes"
+            },
+            {
+              "recoveryStrategy": "Delayed Baggage Trace and Rerouting",
+              "actionDescription": "Locate the single delayed or lost 28.2 kg baggage item in the handling system, verify its current scan point, and route it via the next available flight or expedited courier with direct tracking updates to the owner.",
+              "assignedTeam": "Baggage Resolution Services",
+              "priority": "HIGH",
+              "estimatedRecoveryTime": "30 minutes"
+            },
+            {
+              "recoveryStrategy": "Standby Crew Staging",
+              "actionDescription": "Monitor duty-time margins for the one impacted crew member on the AN312 and AN815 rotations and keep the one unassigned standby crew member on immediate call to replace them without creating scheduling conflicts.",
+              "assignedTeam": "Crew Scheduling and Dispatch",
+              "priority": "MEDIUM",
+              "estimatedRecoveryTime": "15 minutes"
+            }
+          ]
+        },
+        "summary": "Coordinated recovery plan generated with 9 prioritized recommendation(s) and 0 cross-agent conflict(s). Actions are recommended only and have not been auto-executed."
+      }
+    },
+    "finalRecommendation": {
+      "agentId": "resolution_agent",
+      "agentName": "Resolution Agent",
+      "executionMode": "RECOMMENDATION_ONLY",
+      "overallPriority": "CRITICAL",
+      "affectedFlightIds": [
+        "FLT-1003",
+        "FLT-1008"
+      ],
+      "impactSummary": {
+        "disruptedFlights": 2,
+        "impactedBookings": 1,
+        "affectedGates": 2,
+        "impactedBaggage": 1,
+        "affectedCrew": 1,
+        "conflictsDetected": 0
+      },
+      "conflictsDetected": [],
+      "prioritizedActions": [
+        {
+          "id": "ACT-FLT-1",
+          "sourceAgent": "Flight Delay Agent",
+          "priority": "CRITICAL",
+          "action": "Monitor departure sequence for AN312 (45m delay) to prevent escalation.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-FLT-2",
+          "sourceAgent": "Flight Delay Agent",
+          "priority": "CRITICAL",
+          "action": "Initiate aircraft swap evaluation and slot release for cancelled flight AN815.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-PAX-1",
+          "sourceAgent": "Passenger Agent",
+          "priority": "HIGH",
+          "action": "Send SMS/email gate and revised departure updates immediately to checked-in and boarded passengers.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-PAX-2",
+          "sourceAgent": "Passenger Agent",
+          "priority": "HIGH",
+          "action": "Prioritize connection protection across 1 active booking(s) affected by disrupted flights.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-GTE-1",
+          "sourceAgent": "Gate Agent",
+          "priority": "HIGH",
+          "action": "Retain Gate Z18 for AN312 (no spare AVAILABLE gates recorded at APT-FRA-003).",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-BAG-1",
+          "sourceAgent": "Baggage Agent",
+          "priority": "HIGH",
+          "action": "Escalate DELAYED/LOST baggage tags to baggage tracing desk and confirm courier delivery window.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-BAG-2",
+          "sourceAgent": "Baggage Agent",
+          "priority": "HIGH",
+          "action": "Flag OVERSIZED/SPECIAL items for manual ramp transfer during gate changes or tight turnarounds.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-CRW-1",
+          "sourceAgent": "Crew Agent",
+          "priority": "MEDIUM",
+          "action": "Monitor flight-duty-time limits for 1 crew member(s) tied to disrupted flights.",
+          "status": "RECOMMENDED"
+        },
+        {
+          "id": "ACT-CRW-2",
+          "sourceAgent": "Crew Agent",
+          "priority": "MEDIUM",
+          "action": "Alert standby/unassigned reserve crew pool: Priya Subramanian (FLIGHT_ENGINEER).",
+          "status": "RECOMMENDED"
+        }
+      ],
+      "geminiSynthesisStatus": "COMPLETED",
+      "geminiSynthesis": {
+        "model": "gemini-helium",
+        "executiveSummary": "A high-severity air traffic disruption has introduced a 45-minute delay affecting AeroNexus flights AN312 and AN815. Immediate priorities are stabilizing gate assignments across two available gates while avoiding two constrained gates, protecting one high-to-critical passenger booking, tracing one delayed 28.2 kg bag, and keeping standby crew ready to cover one impacted crew member.",
+        "riskLevel": "HIGH",
+        "operationalImpact": "Gate flexibility is tight with one gate closed for maintenance and two requiring attention, leaving only two available gates to absorb AN312 and AN815 schedule shifts. One active passenger booking faces high-to-critical connection or itinerary risk from the 45-minute slip, while one 28.2 kg baggage item is flagged as delayed or lost and requires manual intervention. One crew member is impacted by the delay, though zero scheduling conflicts and one available standby crew member keep onward rotation risk manageable if acted on early.",
+        "passengerCommunicationTip": "Inform passengers on AN312 and AN815 of the 45-minute air traffic delay with updated departure estimates and confirmed gate numbers, send direct proactive rebooking or protection options to the high-priority booking holder, and issue a dedicated baggage status notification regarding the delayed 28.2 kg item with claim and delivery instructions.",
+        "recommendedActions": [
+          {
+            "recoveryStrategy": "ATFM Slot Coordination and Gate Reallocation",
+            "actionDescription": "Coordinate revised departure slots with air traffic control for AN312 and AN815 and assign both flights to the two currently available gates, bypassing the maintenance-closed gate and the two gates requiring attention until cleared.",
+            "assignedTeam": "Airport Operations Control Center",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "20 minutes"
+          },
+          {
+            "recoveryStrategy": "High-Priority Passenger Recovery",
+            "actionDescription": "Review the one high-to-critical active booking affected across AN312 and AN815, confirm onward connection viability against the 45-minute delay, and proactively protect the passenger on the next confirmed AeroNexus service or arrange expedited transfer support.",
+            "assignedTeam": "Passenger Services and Irregular Operations Desk",
+            "priority": "CRITICAL",
+            "estimatedRecoveryTime": "15 minutes"
+          },
+          {
+            "recoveryStrategy": "Delayed Baggage Trace and Rerouting",
+            "actionDescription": "Locate the single delayed or lost 28.2 kg baggage item in the handling system, verify its current scan point, and route it via the next available flight or expedited courier with direct tracking updates to the owner.",
+            "assignedTeam": "Baggage Resolution Services",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "30 minutes"
+          },
+          {
+            "recoveryStrategy": "Standby Crew Staging",
+            "actionDescription": "Monitor duty-time margins for the one impacted crew member on the AN312 and AN815 rotations and keep the one unassigned standby crew member on immediate call to replace them without creating scheduling conflicts.",
+            "assignedTeam": "Crew Scheduling and Dispatch",
+            "priority": "MEDIUM",
+            "estimatedRecoveryTime": "15 minutes"
+          }
+        ]
+      },
+      "summary": "Coordinated recovery plan generated with 9 prioritized recommendation(s) and 0 cross-agent conflict(s). Actions are recommended only and have not been auto-executed."
+    },
+    "errors": [],
+    "startedAt": "2026-12-23T16:45:27.569Z",
+    "completedAt": "2026-12-23T16:45:48.025Z",
+    "durationMs": 20458
+  }
+}

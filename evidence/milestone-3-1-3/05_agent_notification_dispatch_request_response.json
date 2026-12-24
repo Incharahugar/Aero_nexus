@@ -1,0 +1,57 @@
+{
+  "request": {
+    "agentId": "notification-dispatch-agent",
+    "parameters": {}
+  },
+  "httpStatus": 200,
+  "response": {
+    "ok": true,
+    "backend": "express",
+    "executionId": "AGT-88F61680",
+    "agentId": "notification-dispatch-agent",
+    "status": "COMPLETED",
+    "result": {
+      "evaluatedDisruptions": 6,
+      "dispatchedCount": 3,
+      "notifications": [
+        {
+          "id": "NTF-EA51332B",
+          "title": "CRITICAL disruption alert: DIS-ENG-E94EE723",
+          "message": "Diverted Flight (Status: DETECTED).",
+          "severity": "CRITICAL",
+          "category": "AGENT",
+          "status": "UNREAD",
+          "relatedEntityType": "disruption",
+          "relatedEntityId": "DIS-ENG-E94EE723",
+          "createdAt": "2026-12-23T15:59:57.194Z",
+          "readAt": null
+        },
+        {
+          "id": "NTF-B20AB247",
+          "title": "CRITICAL disruption alert: DIS-ENG-DB55FB5C",
+          "message": "Cancelled Flight (Status: DETECTED).",
+          "severity": "CRITICAL",
+          "category": "AGENT",
+          "status": "UNREAD",
+          "relatedEntityType": "disruption",
+          "relatedEntityId": "DIS-ENG-DB55FB5C",
+          "createdAt": "2026-12-23T15:59:57.194Z",
+          "readAt": null
+        },
+        {
+          "id": "NTF-F1FBE1AE",
+          "title": "HIGH disruption alert: DIS-ENG-A2891E1B",
+          "message": "Major Departure Delay (Status: DETECTED).",
+          "severity": "HIGH",
+          "category": "AGENT",
+          "status": "UNREAD",
+          "relatedEntityType": "disruption",
+          "relatedEntityId": "DIS-ENG-A2891E1B",
+          "createdAt": "2026-12-23T15:59:57.194Z",
+          "readAt": null
+        }
+      ]
+    },
+    "executedAt": "2026-12-23T15:59:57.194Z"
+  }
+}

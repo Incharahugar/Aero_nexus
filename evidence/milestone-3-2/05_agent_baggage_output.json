@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "runId": "WF-B8056C1A",
+  "agentId": "baggage_agent",
+  "executionStatus": {
+    "status": "COMPLETED",
+    "startedAt": "2026-12-23T16:45:27.500Z",
+    "completedAt": "2026-12-23T16:45:27.500Z",
+    "durationMs": 0
+  },
+  "output": {
+    "agentId": "baggage_agent",
+    "agentName": "Baggage Agent",
+    "totalBaggageRecords": 6,
+    "impactedCount": 3,
+    "handlingIssuesCount": 1,
+    "totalImpactedWeightKg": 67.6,
+    "impactedBaggage": [
+      {
+        "baggageId": "BAG-4001",
+        "tagNumber": "ANX-884012",
+        "bookingId": "BKG-3001",
+        "passengerId": "PAX-2001",
+        "flightId": "FLT-1001",
+        "flightNumber": "AN101",
+        "flightStatus": "IN_AIR",
+        "weightKg": 21.4,
+        "baggageType": "CHECKED",
+        "status": "IN_TRANSIT",
+        "onDisruptedFlight": true,
+        "hasHandlingIssue": false
+      },
+      {
+        "baggageId": "BAG-4002",
+        "tagNumber": "ANX-884019",
+        "bookingId": "BKG-3002",
+        "passengerId": "PAX-2002",
+        "flightId": "FLT-1001",
+        "flightNumber": "AN101",
+        "flightStatus": "IN_AIR",
+        "weightKg": 18,
+        "baggageType": "CHECKED",
+        "status": "LOADED",
+        "onDisruptedFlight": true,
+        "hasHandlingIssue": false
+      },
+      {
+        "baggageId": "BAG-4004",
+        "tagNumber": "ANX-884034",
+        "bookingId": "BKG-3004",
+        "passengerId": "PAX-2004",
+        "flightId": "FLT-1003",
+        "flightNumber": "AN312",
+        "flightStatus": "DELAYED",
+        "weightKg": 28.2,
+        "baggageType": "OVERSIZED",
+        "status": "DELAYED",
+        "onDisruptedFlight": true,
+        "hasHandlingIssue": true
+      }
+    ],
+    "recommendations": [
+      "Escalate DELAYED/LOST baggage tags to baggage tracing desk and confirm courier delivery window.",
+      "Flag OVERSIZED/SPECIAL items for manual ramp transfer during gate changes or tight turnarounds."
+    ],
+    "summary": "Scanned 6 baggage item(s): 3 impacted (67.6 kg total, 1 DELAYED/LOST)."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "request": {
+    "agentId": "gemini-recovery-advisor",
+    "parameters": {
+      "disruptionId": "DIS-6001"
+    }
+  },
+  "httpStatus": 200,
+  "response": {
+    "ok": true,
+    "backend": "express",
+    "executionId": "AGT-48E3BECC",
+    "agentId": "gemini-recovery-advisor",
+    "status": "COMPLETED",
+    "model": "gemini-helium",
+    "result": {
+      "executiveSummary": "Severe crosswinds and low visibility driven by convective storm cells near FRA and DXB have disrupted AN312 and AN815, with outbound ATC flow restrictions and an unknown delay duration. The primary operational priorities are securing revised ATC departure slots, protecting crew legality across both long-haul sectors, and preparing DXB hub resources for staggered arrivals and missed connections.",
+      "riskLevel": "HIGH",
+      "operationalImpact": "Inbound congestion and gate holds are expected at DXB as both AN312 and AN815 converge off-schedule, risking downstream widebody rotation delays and tight baggage transfer windows. Prolonged ground time threatens crew duty-time limits on both flights, while connecting passengers transiting through DXB face high misconnection risk until reliable ETDs are established.",
+      "passengerCommunicationTip": "Advise passengers on AN312 and AN815 that weather-related ATC restrictions at FRA and DXB are causing an indefinite delay, reassure them that safety is the priority, provide a scheduled update window every 30 minutes, and direct connecting travelers to the mobile app or transfer desk for proactive rebooking options.",
+      "recommendedActions": [
+        {
+          "recoveryStrategy": "ATC Slot Coordination and Alternate Routing",
+          "actionDescription": "Liaise with Eurocontrol/FRA and DXB ATC flow management to secure the earliest viable CTOT for AN312, monitor weather corridor clearance for AN815 at SIN, and update flight plans with extra holding and alternate diversion fuel.",
+          "assignedTeam": "Flight Dispatch and OCC",
+          "priority": "CRITICAL",
+          "estimatedRecoveryTime": "1-3 hours"
+        },
+        {
+          "recoveryStrategy": "Crew Legality Audit and Standby Activation",
+          "actionDescription": "Evaluate remaining flight duty period limits for both AN312 and AN815 crews under the open-ended delay and place reserve cockpit and cabin crews on standby at FRA, SIN, and DXB to prevent secondary cancellations.",
+          "assignedTeam": "Crew Scheduling",
+          "priority": "HIGH",
+          "estimatedRecoveryTime": "45-90 minutes"
+        },
+        {
+          "recoveryStrategy": "Gate Reallocation and Baggage Transfer Triage",
+          "actionDescription": "Reassign arrival gates and hold contingency remote stands at DXB to absorb concurrent late arrivals, and stage dedicated baggage transfer runners to expedite short-connection bags once updated ETAs confirm.",
+          "assignedTeam": "Hub Operations and Ground Handling",
+          "priority": "HIGH",
+          "estimatedRecoveryTime": "1-2 hours"
+        },
+        {
+          "recoveryStrategy": "Proactive Passenger Re-accommodation and Care",
+          "actionDescription": "Run automated protection bookings for high-risk connecting passengers at DXB onto later departures, and stage refreshment and hotel voucher contingencies at FRA and SIN if ground delays exceed two hours.",
+          "assignedTeam": "Passenger Services and Customer Care",
+          "priority": "MEDIUM",
+          "estimatedRecoveryTime": "2-4 hours"
+        }
+      ]
+    },
+    "executedAt": "2026-12-23T15:59:41.112Z"
+  }
+}

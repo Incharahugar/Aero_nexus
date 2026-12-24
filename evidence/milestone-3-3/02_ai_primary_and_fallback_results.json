@@ -1,0 +1,125 @@
+{
+  "primary": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "provider": "gemini",
+      "model": "gemini-helium",
+      "backend": "express",
+      "mode": "LIVE",
+      "fallbackUsed": false,
+      "primaryStatus": "SUCCESS",
+      "primaryError": null,
+      "fallbackReason": null,
+      "attempts": [
+        {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "status": "SUCCESS",
+          "durationMs": 7959
+        }
+      ],
+      "analysis": {
+        "executiveSummary": "Disruption DIS-6001 is a high-severity weather event caused by severe transatlantic headwinds producing a 135-minute inbound delay. Because specific flight identifiers are not yet attached to the record, the immediate priority is linking the affected aircraft tail and downstream rotation while safeguarding tight onward connections, gate flow, and crew legality.",
+        "riskLevel": "HIGH",
+        "operationalImpact": "A 135-minute inbound delay creates a high likelihood of missed onward passenger connections, transfer baggage misrouting, and downstream departure slot displacement. Arrival gate assignments will likely conflict with scheduled widebody or hub traffic, and both inbound and outbound crews face elevated risk of duty-time limit breaches.",
+        "passengerCommunicationTip": "Inform passengers clearly that severe transatlantic headwinds have delayed the inbound aircraft by approximately 135 minutes, provide updated departure estimates once confirmed, and direct travelers with tight connections to self-service rebooking channels and transfer desks.",
+        "recommendedActions": [
+          {
+            "recoveryStrategy": "Tail & Flight Linkage Verification",
+            "actionDescription": "Immediately confirm the exact inbound aircraft tail, affected outbound flight numbers, and connecting passenger manifest tied to DIS-6001 so all recovery teams can act on verified flight data.",
+            "assignedTeam": "Operations Control Center",
+            "priority": "CRITICAL",
+            "estimatedRecoveryTime": "15 minutes"
+          },
+          {
+            "recoveryStrategy": "Connection Protection & Transfer Baggage Triage",
+            "actionDescription": "Identify all passengers whose minimum connection times are breached by the 135-minute delay, proactively rebook them on alternative itineraries, and flag priority transfer bags for expedited sorting or matching rerouting.",
+            "assignedTeam": "Passenger & Baggage Services",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "45 minutes"
+          },
+          {
+            "recoveryStrategy": "Gate Reallocation & Minimum Turnaround Execution",
+            "actionDescription": "Reassign the arrival gate to keep adjacent bank operations clear and pre-stage ground handling, fueling, catering, and cabin cleaning crews to achieve a compressed turnaround immediately upon block-in.",
+            "assignedTeam": "Airport Gate & Ground Operations",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "60 minutes"
+          },
+          {
+            "recoveryStrategy": "Crew Legality & Spare Aircraft Assessment",
+            "actionDescription": "Audit assigned crew flight-duty limitations against the revised departure time, place standby crew on alert if legal limits are threatened, and evaluate tail-swap options to break the knock-on delay.",
+            "assignedTeam": "Crew Scheduling & Fleet Planning",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "45 minutes"
+          }
+        ]
+      }
+    }
+  },
+  "fallback": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "provider": "simulated_fallback",
+      "model": "deterministic-test-fallback-v1",
+      "backend": "express",
+      "mode": "SIMULATED",
+      "fallbackUsed": true,
+      "primaryStatus": "SIMULATED_FAILURE",
+      "primaryError": "Simulated primary Gemini outage requested for fallback testing.",
+      "fallbackReason": "Simulated primary Gemini outage requested for fallback testing. GROQ_API_KEY is not configured; returned clearly labelled simulated fallback output.",
+      "attempts": [
+        {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "status": "SIMULATED_FAILURE",
+          "durationMs": 0,
+          "error": "Simulated primary Gemini outage requested for fallback testing."
+        },
+        {
+          "provider": "groq",
+          "model": "llama-3.3-70b-versatile",
+          "status": "NOT_CONFIGURED",
+          "durationMs": 0,
+          "error": "GROQ_API_KEY is not configured on the server."
+        },
+        {
+          "provider": "simulated_fallback",
+          "model": "deterministic-test-fallback-v1",
+          "status": "SIMULATED_SUCCESS",
+          "durationMs": 1
+        }
+      ],
+      "analysis": {
+        "executiveSummary": "[SIMULATED FALLBACK — GROQ_API_KEY not configured] Deterministic recovery assessment generated for WEATHER (135-minute delay) impacting the affected flight scope. Root cause: Severe transatlantic headwinds delaying inbound aircraft rotation. Configure GROQ_API_KEY on the backend to enable live Groq Cloud fallback responses.",
+        "riskLevel": "HIGH",
+        "operationalImpact": "Possible knock-on disruption across gates, passenger connections, baggage transfers, and crew duty limits for the affected flight scope.",
+        "passengerCommunicationTip": "Send passengers their updated departure estimate, QR check-in reminder, and secure rebooking link if the delay continues.",
+        "recommendedActions": [
+          {
+            "recoveryStrategy": "Stabilize Gate & Turnaround Allocation",
+            "actionDescription": "Confirm alternate gate availability and turnaround crew readiness for the affected flight scope to prevent secondary congestion.",
+            "assignedTeam": "Airport Operations Control",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "20-40 min"
+          },
+          {
+            "recoveryStrategy": "Proactive Passenger Rebooking & WhatsApp Alerts",
+            "actionDescription": "Notify impacted passengers via WhatsApp/SMS with current status and passenger-specific rebooking links for alternative flights.",
+            "assignedTeam": "Passenger Care & Comms",
+            "priority": "HIGH",
+            "estimatedRecoveryTime": "15-30 min"
+          },
+          {
+            "recoveryStrategy": "Baggage Hold & Crew Duty Check",
+            "actionDescription": "Verify baggage routing tags for delayed or cancelled departures and place reserve standby crew on alert.",
+            "assignedTeam": "Ramp & Crew Dispatch",
+            "priority": "MEDIUM",
+            "estimatedRecoveryTime": "30-60 min"
+          }
+        ]
+      }
+    }
+  }
+}

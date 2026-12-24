@@ -1,0 +1,37 @@
+AeroNexus Milestone 3.2 - Live Express / @langchain/langgraph API Test Summary
+Date: 2026-12-23T16:45:48.075Z
+Target: http://127.0.0.1:3000
+Total: 32 | Passed: 32 | Failed: 0
+
+[PASS] GET /api/pipeline/runs returns 200 ok — status=200
+[PASS] GET /api/pipeline/runs returns expectedOrder (6 agents)
+[PASS] POST /api/pipeline/run (all scope) returns 200 ok
+[PASS] Pipeline run status is COMPLETED — status=COMPLETED
+[PASS] Pipeline engine is langgraph-js — engine=langgraph-js
+[PASS] Execution order matches exact 6-agent sequence — ["flight_delay_agent","passenger_agent","gate_agent","baggage_agent","crew_agent","resolution_agent"]
+[PASS] Zero pipeline errors
+[PASS] Resolution executionMode is RECOMMENDATION_ONLY
+[PASS] Flight Delay Agent identified disrupted flights — count=4
+[PASS] Passenger Agent identified impacted bookings — count=3
+[PASS] Gate Agent evaluated gates — total=6
+[PASS] Baggage Agent scanned baggage — total=6
+[PASS] Crew Agent reviewed crew — total=6
+[PASS] Resolution Agent prioritized actions — actions=12
+[PASS] GET /api/pipeline/runs/:runId returns same run
+[PASS] GET /agents/flight_delay_agent returns COMPLETED
+[PASS] GET /agents/passenger_agent returns COMPLETED
+[PASS] GET /agents/gate_agent returns COMPLETED
+[PASS] GET /agents/baggage_agent returns COMPLETED
+[PASS] GET /agents/crew_agent returns COMPLETED
+[PASS] GET /agents/resolution_agent returns COMPLETED
+[PASS] GET /recommendation returns RECOMMENDATION_ONLY
+[PASS] POST /api/pipeline/run (DIS-6001 + Gemini) returns 200 ok
+[PASS] Gemini run completed exact 6-agent sequence
+[PASS] Gemini synthesis status recorded honestly — geminiSynthesisStatus=COMPLETED
+[PASS] POST /api/pipeline/run (flightId=FLT-1001) returns 200 ok — analyzed=1
+[PASS] Unknown flightId rejected with 404
+[PASS] Unknown disruptionId rejected with 404
+[PASS] Unknown runId rejected with 404
+[PASS] Invalid agentId rejected with 400
+[PASS] Non-object body rejected with 400
+[PASS] GET /api/pipeline/runs lists 3 stored runs — count=3

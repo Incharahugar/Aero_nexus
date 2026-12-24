@@ -1,0 +1,42 @@
+{
+  "unknownFlightId": {
+    "status": 404,
+    "json": {
+      "ok": false,
+      "code": "NOT_FOUND",
+      "error": "Flight 'FLT-DOES-NOT-EXIST' not found."
+    }
+  },
+  "unknownDisruptionId": {
+    "status": 404,
+    "json": {
+      "ok": false,
+      "code": "NOT_FOUND",
+      "error": "Disruption 'DIS-UNKNOWN-999' not found."
+    }
+  },
+  "unknownRunId": {
+    "status": 404,
+    "json": {
+      "ok": false,
+      "code": "NOT_FOUND",
+      "error": "Pipeline run 'WF-00000000' not found."
+    }
+  },
+  "invalidAgentId": {
+    "status": 400,
+    "json": {
+      "ok": false,
+      "code": "VALIDATION_ERROR",
+      "error": "agentId must be one of: flight_delay_agent, passenger_agent, gate_agent, baggage_agent, crew_agent, resolution_agent."
+    }
+  },
+  "invalidBody": {
+    "status": 400,
+    "json": {
+      "ok": false,
+      "code": "INVALID_JSON",
+      "error": "Request body must be a JSON object."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix AeroNexus",
+  "description": "Database models, relational validation, and sample data explorer for the AeroNexus airport and flight management system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "request": "GET /api/dashboard/overview",
+  "httpStatus": 200,
+  "cacheControl": "no-store",
+  "response": {
+    "ok": true,
+    "dataSource": "express-runtime",
+    "generatedAt": "2026-12-23T15:59:41.066Z",
+    "overallStatus": "CRITICAL",
+    "counts": {
+      "airports": 6,
+      "flights": 9,
+      "passengers": 6,
+      "bookings": 8,
+      "gates": 6,
+      "baggage": 6,
+      "crew": 6,
+      "disruptions": 4,
+      "activeDisruptions": 3,
+      "recoveryPlans": 5,
+      "operationalHistory": 6,
+      "unreadNotifications": 2
+    },
+    "breakdowns": {
+      "flightsByStatus": {
+        "IN_AIR": 1,
+        "BOARDING": 1,
+        "DELAYED": 1,
+        "ARRIVED": 1,
+        "SCHEDULED": 2,
+        "DEPARTED": 1,
+        "CANCELLED": 1,
+        "DIVERTED": 1
+      },
+      "gatesByStatus": {
+        "OCCUPIED": 2,
+        "BOARDING": 1,
+        "AVAILABLE": 2,
+        "MAINTENANCE": 1
+      },
+      "disruptionsByStatus": {
+        "ACTIVE": 1,
+        "INVESTIGATING": 1,
+        "DETECTED": 1,
+        "RESOLVED": 1
+      },
+      "disruptionsBySeverity": {
+        "HIGH": 1,
+        "CRITICAL": 1,
+        "MEDIUM": 1,
+        "LOW": 1
+      },
+      "recoveryPlansByStatus": {
+        "IN_PROGRESS": 2,
+        "PENDING": 2,
+        "COMPLETED": 1
+      }
+    },
+    "airports": [
+      {
+        "id": "APT-DXB-004",
+        "name": "Dubai International Airport",
+        "iataCode": "DXB",
+        "city": "Dubai",
+        "country": "United Arab Emirates",
+        "flightCount": 4,
+        "delayedFlights": 1,
+        "cancelledOrDivertedFlights": 2,
+        "gateCount": 1,
+        "availableGates": 1,
+        "maintenanceOrClosedGates": 0,
+        "activeDisruptions": 2,
+        "healthStatus": "CRITICAL"
+      },
+      {
+        "id": "APT-FRA-003",
+        "name": "Frankfurt Airport",
+        "iataCode": "FRA",
+        "city": "Frankfurt",
+        "country": "Germany",
+        "flightCount": 2,
+        "delayedFlights": 1,
+        "cancelledOrDivertedFlights": 0,
+        "gateCount": 1,
+        "availableGates": 0,
+        "maintenanceOrClosedGates": 0,
+        "activeDisruptions": 1,
+        "healthStatus": "DISRUPTED"
+      },
+      {
+        "id": "APT-HND-006",
+        "name": "Tokyo Haneda Airport",
+        "iataCode": "HND",
+        "city": "Tokyo",
+        "country": "Japan",
+        "flightCount": 2,
+        "delayedFlights": 0,
+        "cancelledOrDivertedFlights": 0,
+        "gateCount": 1,
+        "availableGates": 0,
+        "maintenanceOrClosedGates": 1,
+        "activeDisruptions": 0,
+        "healthStatus": "DISRUPTED"
+      },
+      {
+        "id": "APT-JFK-001",
+        "name": "John F. Kennedy International Airport",
+        "iataCode": "JFK",
+        "city": "New York",
+        "country": "United States",
+        "flightCount": 3,
+        "delayedFlights": 0,
+        "cancelledOrDivertedFlights": 0,
+        "gateCount": 1,
+        "availableGates": 0,
+        "maintenanceOrClosedGates": 0,
+        "activeDisruptions": 1,
+        "healthStatus": "DISRUPTED"
+      },
+      {
+        "id": "APT-LHR-002",
+        "name": "London Heathrow Airport",
+        "iataCode": "LHR",
+        "city": "London",
+        "country": "United Kingdom",
+        "flightCount": 4,
+        "delayedFlights": 0,
+        "cancelledOrDivertedFlights": 1,
+        "gateCount": 1,
+        "availableGates": 0,
+        "maintenanceOrClosedGates": 0,
+        "activeDisruptions": 1,
+        "healthStatus": "CRITICAL"
+      },
+      {
+        "id": "APT-SIN-005",
+        "name": "Singapore Changi Airport",
+        "iataCode": "SIN",
+        "city": "Singapore",
+        "country": "Singapore",
+        "flightCount": 3,
+        "delayedFlights": 0,
+        "cancelledOrDivertedFlights": 1,
+        "gateCount": 1,
+        "availableGates": 1,
+        "maintenanceOrClosedGates": 0,
+        "activeDisruptions": 2,
+        "healthStatus": "CRITICAL"
+      }
+    ],
+    "flights": [
+      {
+        "id": "FLT-1004",
+        "flightNumber": "AN418",
+        "originAirportId": "APT-DXB-004",
+        "destinationAirportId": "APT-SIN-005",
+        "scheduledDepartureTime": "2026-12-21T07:15:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T07:15:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T14:40:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T14:32:00.000Z",
+        "status": "ARRIVED"
+      },
+      {
+        "id": "FLT-1006",
+        "flightNumber": "AN609",
+        "originAirportId": "APT-HND-006",
+        "destinationAirportId": "APT-JFK-001",
+        "scheduledDepartureTime": "2026-12-21T11:20:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T11:28:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T00:05:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T00:12:00.000Z",
+        "status": "DEPARTED"
+      },
+      {
+        "id": "FLT-1008",
+        "flightNumber": "AN815",
+        "originAirportId": "APT-SIN-005",
+        "destinationAirportId": "APT-DXB-004",
+        "scheduledDepartureTime": "2026-12-21T13:45:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T13:45:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T21:20:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T21:20:00.000Z",
+        "status": "CANCELLED"
+      },
+      {
+        "id": "FLT-1001",
+        "flightNumber": "AN101",
+        "originAirportId": "APT-JFK-001",
+        "destinationAirportId": "APT-LHR-002",
+        "scheduledDepartureTime": "2026-12-21T14:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T14:05:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T21:10:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T21:15:00.000Z",
+        "status": "IN_AIR"
+      },
+      {
+        "id": "FLT-1009",
+        "flightNumber": "AN910",
+        "originAirportId": "APT-DXB-004",
+        "destinationAirportId": "APT-LHR-002",
+        "scheduledDepartureTime": "2026-12-21T15:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T15:20:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T22:15:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T23:30:00.000Z",
+        "status": "DIVERTED"
+      },
+      {
+        "id": "FLT-1002",
+        "flightNumber": "AN204",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-FRA-003",
+        "scheduledDepartureTime": "2026-12-21T16:30:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T16:30:00.000Z",
+        "scheduledArrivalTime": "2026-12-21T18:10:00.000Z",
+        "estimatedArrivalTime": "2026-12-21T18:05:00.000Z",
+        "status": "BOARDING"
+      },
+      {
+        "id": "FLT-1003",
+        "flightNumber": "AN312",
+        "originAirportId": "APT-FRA-003",
+        "destinationAirportId": "APT-DXB-004",
+        "scheduledDepartureTime": "2026-12-21T19:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T19:45:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T01:25:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T02:10:00.000Z",
+        "status": "DELAYED"
+      },
+      {
+        "id": "FLT-1005",
+        "flightNumber": "AN522",
+        "originAirportId": "APT-SIN-005",
+        "destinationAirportId": "APT-HND-006",
+        "scheduledDepartureTime": "2026-12-21T22:10:00.000Z",
+        "estimatedDepartureTime": "2026-12-21T22:10:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T05:05:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T05:05:00.000Z",
+        "status": "SCHEDULED"
+      },
+      {
+        "id": "FLT-1007",
+        "flightNumber": "AN730",
+        "originAirportId": "APT-LHR-002",
+        "destinationAirportId": "APT-JFK-001",
+        "scheduledDepartureTime": "2026-12-22T09:00:00.000Z",
+        "estimatedDepartureTime": "2026-12-22T09:00:00.000Z",
+        "scheduledArrivalTime": "2026-12-22T17:15:00.000Z",
+        "estimatedArrivalTime": "2026-12-22T17:15:00.000Z",
+        "status": "SCHEDULED"
+      }
+    ],
+    "gates": [
+      {
+        "id": "GTE-HND-112",
+        "airportId": "APT-HND-006",
+        "terminal": "Terminal 3",
+        "gateCode": "112",
+        "status": "MAINTENANCE",
+        "assignedFlightId": null,
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T06:00:00.000Z"
+      },
+      {
+        "id": "GTE-LHR-A04",
+        "airportId": "APT-LHR-002",
+        "terminal": "Terminal 5",
+        "gateCode": "A4",
+        "status": "BOARDING",
+        "assignedFlightId": "FLT-1002",
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T15:50:00.000Z"
+      },
+      {
+        "id": "GTE-JFK-B12",
+        "airportId": "APT-JFK-001",
+        "terminal": "Terminal 4",
+        "gateCode": "B12",
+        "status": "OCCUPIED",
+        "assignedFlightId": "FLT-1001",
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T13:30:00.000Z"
+      },
+      {
+        "id": "GTE-DXB-C22",
+        "airportId": "APT-DXB-004",
+        "terminal": "Terminal 3",
+        "gateCode": "C22",
+        "status": "AVAILABLE",
+        "assignedFlightId": null,
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T14:55:00.000Z"
+      },
+      {
+        "id": "GTE-SIN-D35",
+        "airportId": "APT-SIN-005",
+        "terminal": "Terminal 3",
+        "gateCode": "D35",
+        "status": "AVAILABLE",
+        "assignedFlightId": "FLT-1005",
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T12:20:00.000Z"
+      },
+      {
+        "id": "GTE-FRA-Z18",
+        "airportId": "APT-FRA-003",
+        "terminal": "Terminal 1",
+        "gateCode": "Z18",
+        "status": "OCCUPIED",
+        "assignedFlightId": "FLT-1003",
+        "createdAt": "2026-12-01T08:00:00.000Z",
+        "updatedAt": "2026-12-21T18:10:00.000Z"
+      }
+    ],
+    "disruptions": [
+      {
+        "id": "DIS-6001",
+        "disruptionType": "WEATHER",
+        "severity": "HIGH",
+        "affectedFlightIds": [
+          "FLT-1003",
+          "FLT-1008"
+        ],
+        "rootCause": "Severe crosswinds and low visibility corridor near FRA and DXB hubs.",
+        "description": "Convective storm cells forced ATC flow restrictions affecting outbound slot allocation for AN312 and grounding the connecting AN815 rotation.",
+        "status": "ACTIVE",
+        "reportedAt": "2026-12-21T16:40:00.000Z",
+        "updatedAt": "2026-12-21T18:55:00.000Z"
+      },
+      {
+        "id": "DIS-6004",
+        "disruptionType": "SECURITY",
+        "severity": "LOW",
+        "affectedFlightIds": [
+          "FLT-1004"
+        ],
+        "rootCause": "Temporary secondary screening hold at Terminal 3.",
+        "description": "Automated screening alert triggered a brief belt inspection before AN418 departure. All bags cleared and flight arrived ahead of schedule.",
+        "status": "RESOLVED",
+        "reportedAt": "2026-12-21T06:10:00.000Z",
+        "updatedAt": "2026-12-21T14:40:00.000Z"
+      },
+      {
+        "id": "DIS-6002",
+        "disruptionType": "TECHNICAL",
+        "severity": "CRITICAL",
+        "affectedFlightIds": [
+          "FLT-1008"
+        ],
+        "rootCause": "Hydraulic actuator fault discovered during pre-flight inspection.",
+        "description": "Aircraft assigned to AN815 (SIN to DXB) failed primary hydraulic pressure check, requiring unscheduled line maintenance and flight cancellation.",
+        "status": "INVESTIGATING",
+        "reportedAt": "2026-12-21T11:30:00.000Z",
+        "updatedAt": "2026-12-21T14:20:00.000Z"
+      },
+      {
+        "id": "DIS-6003",
+        "disruptionType": "AIR_TRAFFIC",
+        "severity": "MEDIUM",
+        "affectedFlightIds": [
+          "FLT-1001"
+        ],
+        "rootCause": "North Atlantic organized track congestion.",
+        "description": "Elevated westbound traffic required minor slot re-sequencing at JFK, producing a 5-minute departure delay on AN101.",
+        "status": "DETECTED",
+        "reportedAt": "2026-12-21T13:50:00.000Z",
+        "updatedAt": "2026-12-21T14:05:00.000Z"
+      }
+    ],
+    "recoveryPlans": [
+      {
+        "id": "RCP-7002",
+        "disruptionId": "DIS-6001",
+        "recoveryStrategy": "Passenger Notification & Connection Protection",
+        "actionDescription": "Issue revised departure ETA updates to checked-in passengers on AN312 and flag tight DXB onward connections.",
+        "assignedTeam": "Customer Care Desk",
+        "priority": "MEDIUM",
+        "estimatedRecoveryTime": "45 min",
+        "status": "PENDING",
+        "createdAt": "2026-12-21T17:15:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "RCP-7001",
+        "disruptionId": "DIS-6001",
+        "recoveryStrategy": "Slot Re-timing & Gate Hold",
+        "actionDescription": "Coordinate revised Eurocontrol departure slot (+45 min) for AN312 and retain Gate Z18 to avoid remote-stand transfer.",
+        "assignedTeam": "FRA Network Operations",
+        "priority": "HIGH",
+        "estimatedRecoveryTime": "60 min",
+        "status": "IN_PROGRESS",
+        "createdAt": "2026-12-21T16:55:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "RCP-7004",
+        "disruptionId": "DIS-6002",
+        "recoveryStrategy": "Booking Re-accommodation",
+        "actionDescription": "Rebook impacted AN815 passengers onto alternate DXB departures and process cancellation waivers.",
+        "assignedTeam": "Rebooking Operations",
+        "priority": "HIGH",
+        "estimatedRecoveryTime": "2h 00m",
+        "status": "PENDING",
+        "createdAt": "2026-12-21T12:25:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "RCP-7003",
+        "disruptionId": "DIS-6002",
+        "recoveryStrategy": "Aircraft Swap & Line Maintenance",
+        "actionDescription": "Quarantine affected airframe at SIN bay for hydraulic seal replacement and evaluate spare widebody availability.",
+        "assignedTeam": "SIN Engineering & Maintenance",
+        "priority": "CRITICAL",
+        "estimatedRecoveryTime": "4h 30m",
+        "status": "IN_PROGRESS",
+        "createdAt": "2026-12-21T12:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "RCP-7005",
+        "disruptionId": "DIS-6004",
+        "recoveryStrategy": "Secondary Baggage Screening Clearance",
+        "actionDescription": "Complete manual inspection of flagged baggage items and release loading manifest to ramp team prior to pushback.",
+        "assignedTeam": "DXB Airport Security",
+        "priority": "LOW",
+        "estimatedRecoveryTime": "25 min",
+        "status": "COMPLETED",
+        "createdAt": "2026-12-21T06:15:00.000Z",
+        "completedAt": "2026-12-21T06:42:00.000Z"
+      }
+    ],
+    "recentOperationalHistory": [
+      {
+        "id": "HIS-8006",
+        "disruptionId": "DIS-6001",
+        "flightId": "FLT-1003",
+        "eventDescription": "Crosswind flow restriction activated over FRA departure sector.",
+        "actionTaken": "Activated weather delay plan and held Gate Z18 for AN312.",
+        "previousStatus": "INVESTIGATING",
+        "newStatus": "ACTIVE",
+        "timestamp": "2026-12-21T18:55:00.000Z"
+      },
+      {
+        "id": "HIS-8005",
+        "disruptionId": "DIS-6003",
+        "flightId": "FLT-1001",
+        "eventDescription": "ATC slot spacing notice received for North Atlantic westbound corridor.",
+        "actionTaken": "Adjusted estimated departure by +5 min on AN101.",
+        "previousStatus": null,
+        "newStatus": "DETECTED",
+        "timestamp": "2026-12-21T13:50:00.000Z"
+      },
+      {
+        "id": "HIS-8004",
+        "disruptionId": "DIS-6002",
+        "flightId": "FLT-1008",
+        "eventDescription": "Fault escalated after pressure test failed second cycle.",
+        "actionTaken": "Assigned SIN Engineering team and initiated flight cancellation protocol.",
+        "previousStatus": "DETECTED",
+        "newStatus": "INVESTIGATING",
+        "timestamp": "2026-12-21T12:10:00.000Z"
+      },
+      {
+        "id": "HIS-8003",
+        "disruptionId": "DIS-6002",
+        "flightId": "FLT-1008",
+        "eventDescription": "Hydraulic actuator fault logged during pre-flight walkaround.",
+        "actionTaken": "Raised critical engineering ticket and paused boarding for AN815.",
+        "previousStatus": null,
+        "newStatus": "DETECTED",
+        "timestamp": "2026-12-21T11:30:00.000Z"
+      },
+      {
+        "id": "HIS-8002",
+        "disruptionId": "DIS-6004",
+        "flightId": "FLT-1004",
+        "eventDescription": "Manual inspection cleared; baggage released for AN418 departure.",
+        "actionTaken": "Confirmed manifest sign-off and closed security hold.",
+        "previousStatus": "DETECTED",
+        "newStatus": "RESOLVED",
+        "timestamp": "2026-12-21T06:42:00.000Z"
+      },
+      {
+        "id": "HIS-8001",
+        "disruptionId": "DIS-6004",
+        "flightId": "FLT-1004",
+        "eventDescription": "Secondary security screening hold reported for outbound baggage.",
+        "actionTaken": "Dispatched security supervisor to Terminal 3 screening lane.",
+        "previousStatus": null,
+        "newStatus": "DETECTED",
+        "timestamp": "2026-12-21T06:10:00.000Z"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "NTF-9002",
+        "title": "Weather slot restriction affecting AN312",
+        "message": "Crosswinds near FRA and DXB activated ATC flow restrictions impacting AN312. Gate Z18 is being held for revised slot.",
+        "severity": "HIGH",
+        "category": "DISRUPTION",
+        "status": "UNREAD",
+        "relatedEntityType": "disruption",
+        "relatedEntityId": "DIS-6001",
+        "createdAt": "2026-12-21T18:56:00.000Z",
+        "readAt": null
+      },
+      {
+        "id": "NTF-9003",
+        "title": "Minor ATC delay on AN101",
+        "message": "North Atlantic track congestion added a 5-minute departure delay on flight AN101 (JFK to LHR).",
+        "severity": "WARNING",
+        "category": "DISRUPTION",
+        "status": "READ",
+        "relatedEntityType": "disruption",
+        "relatedEntityId": "DIS-6003",
+        "createdAt": "2026-12-21T14:06:00.000Z",
+        "readAt": "2026-12-21T14:20:00.000Z"
+      },
+      {
+        "id": "NTF-9001",
+        "title": "Critical technical fault on AN815",
+        "message": "Hydraulic actuator fault grounded flight AN815 (SIN to DXB). Engineering review and passenger rebooking are required.",
+        "severity": "CRITICAL",
+        "category": "DISRUPTION",
+        "status": "UNREAD",
+        "relatedEntityType": "disruption",
+        "relatedEntityId": "DIS-6002",
+        "createdAt": "2026-12-21T12:12:00.000Z",
+        "readAt": null
+      }
+    ],
+    "unreadNotificationsCount": 2
+  }
+}
