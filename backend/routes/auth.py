@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import secrets
 import uuid
 
@@ -302,11 +303,17 @@ def login():
         )
 
     limiter.reset(key)
+    promote_email = os.getenv("PROMOTE_ADMIN_EMAIL", "").strip().lower()
     if (
         not current_app.config.get("TESTING")
         and user.role != UserRole.ADMIN
-        and _count_active_admins() == 0
-        and (db.session.query(func.count(User.id)).scalar() or 0) == 1
+        and (
+            (promote_email and user.email.lower() == promote_email)
+            or (
+                _count_active_admins() == 0
+                and (db.session.query(func.count(User.id)).scalar() or 0) == 1
+            )
+        )
     ):
         user.role = UserRole.ADMIN
     user.last_login_at = utcnow()
