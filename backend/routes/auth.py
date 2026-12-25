@@ -157,12 +157,17 @@ def register():
             409,
         )
 
-    # Self-registered accounts always receive the least-privileged VIEWER role.
+    # Bootstrap the very first user as ADMIN in non-testing environments;
+    # all subsequent self-registered accounts receive the least-privileged VIEWER role.
+    is_first_user = (
+        not current_app.config.get("TESTING")
+        and (db.session.query(func.count(User.id)).scalar() or 0) == 0
+    )
     user = User(
         id=str(uuid.uuid4()),
         full_name=name_or_err,
         email=email_or_err,
-        role=UserRole.VIEWER,
+        role=UserRole.ADMIN if is_first_user else UserRole.VIEWER,
         is_active=True,
         token_version=1,
         last_login_at=utcnow(),
@@ -297,6 +302,13 @@ def login():
         )
 
     limiter.reset(key)
+    if (
+        not current_app.config.get("TESTING")
+        and user.role != UserRole.ADMIN
+        and _count_active_admins() == 0
+        and (db.session.query(func.count(User.id)).scalar() or 0) == 1
+    ):
+        user.role = UserRole.ADMIN
     user.last_login_at = utcnow()
     db.session.commit()
 

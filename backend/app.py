@@ -160,8 +160,9 @@ def create_app(
         with app.app_context():
             try:
                 db.create_all()
+                seed_database()
             except Exception as exc:
-                logger.warning("Startup db.create_all() skipped: %s", type(exc).__name__)
+                logger.warning("Startup db.create_all()/seed_database() skipped: %s", type(exc).__name__)
 
     app.extensions["opensky_client"] = client or OpenSkyOAuthClient()
     app.extensions["login_rate_limiter"] = LoginRateLimiter(
