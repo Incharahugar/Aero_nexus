@@ -26,6 +26,7 @@ DEFAULT_ALLOWED_ORIGINS = [
 
 PRODUCTION_ALLOWED_ORIGINS = [
     "https://aero-nexus-jmc09s397-inchara740-7832s-projects.vercel.app",
+    "https://aeronexus-ops.vercel.app",
 ]
 
 PLACEHOLDER_SECRET_MARKERS = (
