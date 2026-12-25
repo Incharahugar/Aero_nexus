@@ -197,6 +197,21 @@ def create_app(
             try:
                 db.create_all()
                 seed_database()
+                promote_email = os.getenv("PROMOTE_ADMIN_EMAIL", "").strip().lower()
+                if promote_email:
+                    from sqlalchemy import func
+                    from models.enums import UserRole
+                    from models.user import User
+
+                    target = (
+                        db.session.query(User)
+                        .filter(func.lower(User.email) == promote_email)
+                        .first()
+                    )
+                    if target is not None and target.role != UserRole.ADMIN:
+                        target.role = UserRole.ADMIN
+                        db.session.commit()
+                        logger.info("Promoted configured PROMOTE_ADMIN_EMAIL account to ADMIN.")
             except Exception as exc:
                 logger.warning("Startup db.create_all()/seed_database() skipped: %s", type(exc).__name__)
 
