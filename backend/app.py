@@ -156,6 +156,13 @@ def create_app(
     db.init_app(app)
     migrate.init_app(app, db)
 
+    if not cfg.TESTING:
+        with app.app_context():
+            try:
+                db.create_all()
+            except Exception as exc:
+                logger.warning("Startup db.create_all() skipped: %s", type(exc).__name__)
+
     app.extensions["opensky_client"] = client or OpenSkyOAuthClient()
     app.extensions["login_rate_limiter"] = LoginRateLimiter(
         max_attempts=int(app.config.get("AUTH_LOGIN_MAX_ATTEMPTS", 5)),
