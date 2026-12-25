@@ -138,6 +138,42 @@ def _register_cli_commands(app: Flask) -> None:
             ) from exc
         print(f"AeroNexus database seeded ({safe_uri}): {summary} (total airports: {airport_count})")
 
+    import click
+
+    @app.cli.command("promote-admin")
+    @click.option("--email", required=True, help="Email address of the account to promote to ADMIN.")
+    def promote_admin_command(email: str) -> None:
+        """Promote a single existing user account to ADMIN by email."""
+        from sqlalchemy import func
+        from sqlalchemy.exc import SQLAlchemyError
+        from auth import normalize_email, validate_email
+        from models.enums import UserRole
+        from models.user import User
+
+        ok_email, email_or_err = validate_email(email)
+        if not ok_email:
+            raise SystemExit(f"ERROR: Invalid email address: {email_or_err}")
+
+        target_email = normalize_email(email_or_err)
+        try:
+            with app.app_context():
+                user = db.session.query(User).filter(func.lower(User.email) == target_email).first()
+                if user is None:
+                    raise SystemExit(f"ERROR: No account found for email '{target_email}'.")
+                previous_role = user.role.value if isinstance(user.role, UserRole) else str(user.role)
+                user.role = UserRole.ADMIN
+                db.session.commit()
+                db.session.refresh(user)
+                verified_role = user.role.value if isinstance(user.role, UserRole) else str(user.role)
+                if verified_role != UserRole.ADMIN.value:
+                    raise SystemExit("ERROR: Role update verification failed.")
+        except SQLAlchemyError as exc:
+            db.session.rollback()
+            logger.exception("promote-admin failed: %s", type(exc).__name__)
+            raise SystemExit("ERROR: Database error while promoting user.") from exc
+
+        print(f"Promoted '{target_email}' from {previous_role} to {verified_role}.")
+
 
 def create_app(
     config_class: type[BaseConfig] | None = None,

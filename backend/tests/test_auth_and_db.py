@@ -492,3 +492,23 @@ def test_jwt_invalidated_on_password_change_and_role_update(app, client):
         == 401
     )
 
+
+def test_promote_admin_cli_command(app):
+    target_id = _create_user(app, "owner@example.com", "OwnerPass123", UserRole.VIEWER)
+    other_id = _create_user(app, "viewer@example.com", "ViewerPass123", UserRole.VIEWER)
+    runner = app.test_cli_runner()
+
+    missing = runner.invoke(args=["promote-admin", "--email", "nobody@example.com"])
+    assert missing.exit_code != 0
+    assert "No account found" in missing.output
+
+    result = runner.invoke(args=["promote-admin", "--email", "OWNER@example.com"])
+    assert result.exit_code == 0
+    assert "Promoted 'owner@example.com' from VIEWER to ADMIN." in result.output
+
+    with app.app_context():
+        target = db.session.get(User, target_id)
+        other = db.session.get(User, other_id)
+        assert target is not None and target.role == UserRole.ADMIN
+        assert other is not None and other.role == UserRole.VIEWER
+
