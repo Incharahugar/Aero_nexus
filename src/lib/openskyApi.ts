@@ -77,13 +77,21 @@ export function validateBackendBaseUrl(
 }
 
 export function getConfiguredBackendBaseUrl(): string {
+  const envVal = getEnvBackendBaseUrl();
+  const envValidation = validateBackendBaseUrl(envVal);
+  const envNormalized = envValidation.ok ? envValidation.normalized : '';
+
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       const stored = window.localStorage.getItem(BACKEND_URL_STORAGE_KEY);
-      if (stored !== null) {
+      if (stored !== null && stored.trim() !== '') {
         const validation = validateBackendBaseUrl(stored);
-        if (validation.ok) {
-          return validation.normalized;
+        if (validation.ok && validation.normalized) {
+          const isLocalhostOverride =
+            /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(validation.normalized);
+          if (!(import.meta.env?.PROD && envNormalized && isLocalhostOverride)) {
+            return validation.normalized;
+          }
         }
       }
     }
@@ -91,9 +99,7 @@ export function getConfiguredBackendBaseUrl(): string {
     // Ignore storage access errors and fall back to env/same-origin.
   }
 
-  const envVal = getEnvBackendBaseUrl();
-  const envValidation = validateBackendBaseUrl(envVal);
-  return envValidation.ok ? envValidation.normalized : '';
+  return envNormalized;
 }
 
 export function saveConfiguredBackendBaseUrl(

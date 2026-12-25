@@ -24,6 +24,10 @@ DEFAULT_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
+PRODUCTION_ALLOWED_ORIGINS = [
+    "https://aero-nexus-jmc09s397-inchara740-7832s-projects.vercel.app",
+]
+
 PLACEHOLDER_SECRET_MARKERS = (
     "replace_with",
     "change_me",
@@ -74,6 +78,10 @@ def parse_allowed_origins() -> list[str]:
     ngrok_url = _resolve_ngrok_public_url()
     if ngrok_url and ngrok_url not in origins:
         origins.append(ngrok_url)
+    if os.getenv("FLASK_ENV", "").strip().lower() == "production":
+        for prod_origin in PRODUCTION_ALLOWED_ORIGINS:
+            if prod_origin not in origins:
+                origins.append(prod_origin)
     return origins
 
 
